@@ -7,6 +7,7 @@ function NewsList({ items }) {
     <div className="news-list">
       {items.map(item => (
         <article className="news-item" key={item.title}>
+          {item.image && <img src={item.image.src} width="1200" height="840" alt={item.image.alt} loading="lazy" />}
           <p className="news-date">{item.date}</p>
           <h3>{item.title}</h3>
           <p>{item.text}</p>
@@ -68,7 +69,7 @@ export default function GalaxyFC() {
         </section>
         <section className="shell home-section" aria-labelledby="home-news-title">
           <h2 id="home-news-title">Galaxy News</h2>
-          <NewsList items={news.slice(0, 2)} />
+          <NewsList items={news.slice(0, 3)} />
           <a className="text-link" href="#news">All news</a>
         </section>
         <section className="join-band" aria-labelledby="join-band-title">
