@@ -36,7 +36,7 @@ export default function GalaxyFC() {
       <div id="home-view">
         <section className="hero" id="home" aria-labelledby="hero-title">
           <div className="shell hero-copy">
-            <p className="eyebrow">9U GIRLS SOCCER</p>
+            <p className="eyebrow">9U GIRLS SOCCER · BALTIMORE COUNTY</p>
             <h1 id="hero-title">Baltimore Bays<br /><em>Galaxy</em></h1>
             <p className="hero-lead">Two girls teams, one program. We compete to win, and we put player development first.</p>
             <div className="actions"><a className="button" href="#teams">Meet the teams</a><a className="button quiet" href="#schedule">View schedule</a></div>
@@ -51,7 +51,7 @@ export default function GalaxyFC() {
         </section>
         <section className="shell home-section" aria-labelledby="program-title-home">
           <h2 id="program-title-home">About Galaxy</h2>
-          <p className="lead">Galaxy is the 9U girls program at the Baltimore Bays, with two teams: Galaxy Blue and Galaxy Grey. Over the season, we want every player to improve, build confidence, and look forward to playing again.</p>
+          <p className="lead">Galaxy is the 9U girls soccer program at the Baltimore Bays in Baltimore County, Maryland, with two teams: Galaxy Blue and Galaxy Grey. Over the season, we want every player to improve, build confidence, and look forward to playing again.</p>
           <a className="text-link" href="#about">Meet the coaches and read our standards</a>
         </section>
         <section className="shell bays-home" aria-labelledby="bays-home-title">
@@ -68,11 +68,11 @@ export default function GalaxyFC() {
           <div className="team-grid">
             <article className="team-card">
               <img src="galaxy-blue.jpg" width="2048" height="1392" alt="Galaxy Blue team photo on the soccer field" loading="lazy" />
-              <div className="team-body"><h3>Galaxy Blue</h3><details><summary>View roster</summary><ul id="roster-blue" className="roster"></ul></details></div>
+              <div className="team-body"><h3>Galaxy Blue</h3><details><summary>View roster</summary><div data-nosnippet=""><ul id="roster-blue" className="roster"></ul></div></details></div>
             </article>
             <article className="team-card grey">
               <img src="galaxy-grey.jpg" width="2048" height="1358" alt="Galaxy Grey team photo in front of the goal" loading="lazy" />
-              <div className="team-body"><h3>Galaxy Grey</h3><details><summary>View roster</summary><ul id="roster-grey" className="roster"></ul></details></div>
+              <div className="team-body"><h3>Galaxy Grey</h3><details><summary>View roster</summary><div data-nosnippet=""><ul id="roster-grey" className="roster"></ul></div></details></div>
             </article>
           </div>
         </section>
