@@ -157,8 +157,8 @@ export default function GalaxyFC() {
       </div>
       <div className="shell subpage" id="about-view" hidden>
       <section className="panel" id="coaches"><p className="eyebrow">BALTIMORE BAYS GALAXY</p><h1 id="about">About Galaxy</h1><h2>Coaching Staff</h2><div className="staff">
-      <div><span aria-hidden="true">JN</span><strong>Justin Nicklas</strong><p>Coach</p></div><div><span aria-hidden="true">NB</span><strong>Nick Bottcher</strong><p>Coach</p></div><div><span aria-hidden="true">SN</span><strong>Shannon Nicklas</strong><p>Galaxy Blue team manager</p></div>
-      <div><span aria-hidden="true">LL</span><strong>Leeanna Loewe</strong><p>Galaxy Grey team manager</p></div>
+      <div><strong>Justin Nicklas</strong><p>Coach</p></div><div><strong>Nick Bottcher</strong><p>Coach</p></div><div><strong>Shannon Nicklas</strong><p>Galaxy Blue team manager</p></div>
+      <div><strong>Leeanna Loewe</strong><p>Galaxy Grey team manager</p></div>
       </div></section>
       <section className="panel" id="standards" aria-labelledby="standards-title">
         <h2 id="standards-title">Player, Parent &amp; Coach Standards</h2>

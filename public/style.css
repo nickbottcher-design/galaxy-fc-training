@@ -95,7 +95,6 @@ progress { width: 100%; height: 12px; accent-color: var(--blue); margin-bottom: 
 .days details, .staff div { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
 .days summary { cursor: pointer; padding: .75rem; }
 .session, .staff div { padding: .85rem; }
-.staff span { display: grid; place-items: center; width: 42px; height: 42px; background: #dfe9fb; color: var(--blue); border-radius: 5px; font-weight: 850; margin-bottom: .6rem; }
 .staff p, .challenge p:last-child { margin-bottom: 0; }
 .footer { justify-content: space-between; gap: 1rem; padding-block: 1.3rem; }
 .footer > a:last-child { text-decoration: underline; text-underline-offset: .2em; }
