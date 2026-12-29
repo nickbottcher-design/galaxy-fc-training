@@ -1,16 +1,16 @@
 export function mountNavigation() {
   const viewForHash = {
-    home: 'home', teams: 'home', schedule: 'schedule', training: 'training',
+    home: 'home', teams: 'home', schedule: 'schedule', news: 'news', parents: 'parents', join: 'join', training: 'training',
     'position-training': 'training', winter: 'winter', about: 'about', coaches: 'about', standards: 'about'
   };
 
   function showView() {
     const route = location.hash.slice(1) || 'home';
     const view = Object.hasOwn(viewForHash, route) ? viewForHash[route] : 'home';
-    for (const name of ['home', 'schedule', 'training', 'winter', 'about']) {
+    for (const name of ['home', 'schedule', 'news', 'parents', 'join', 'training', 'winter', 'about']) {
       document.getElementById(name + '-view').hidden = name !== view;
     }
-    document.querySelectorAll('nav a').forEach(link => {
+    document.querySelectorAll('.top nav a, .join-link').forEach(link => {
       const anchor = link.hash.slice(1);
       if (anchor === route || (anchor === 'about' && view === 'about')
         || (anchor === 'training' && (view === 'training' || view === 'winter'))) {

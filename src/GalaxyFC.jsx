@@ -1,5 +1,21 @@
 import React, { useEffect } from 'react';
 import { mountGalaxy } from './mountGalaxy.js';
+import { news } from './news.js';
+
+function NewsList({ items }) {
+  return (
+    <div className="news-list">
+      {items.map(item => (
+        <article className="news-item" key={item.title}>
+          <p className="news-date">{item.date}</p>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          {item.link && <a className="text-link" href={item.link.href}>{item.link.label}</a>}
+        </article>
+      ))}
+    </div>
+  );
+}
 
 export default function GalaxyFC() {
   useEffect(mountGalaxy, []);
@@ -10,8 +26,9 @@ export default function GalaxyFC() {
         <div className="shell nav">
           <a className="brand" href="#home"><span className="crest" aria-hidden="true"></span><span>Baltimore Bays<small>GALAXY SOCCER</small></span></a>
           <nav aria-label="Main navigation">
-            <a href="#home" aria-current="page">Home</a><a href="#teams">Teams</a><a href="#schedule">Schedule</a><a href="#about">About</a><a href="#training" className="button small">Training</a>
+            <a href="#teams">Teams</a><a href="#schedule">Schedule</a><a href="#news">News</a><a href="#parents">Parents</a><a href="#training">Training</a><a href="#about">About</a>
           </nav>
+          <a href="#join" className="button small join-link">Join</a>
         </div>
       </header>
       <main>
@@ -20,6 +37,7 @@ export default function GalaxyFC() {
           <div className="shell hero-copy">
             <p className="eyebrow">9U GIRLS SOCCER</p>
             <h1 id="hero-title">Baltimore Bays<br /><em>Galaxy</em></h1>
+            <p className="hero-lead">Two girls teams, one program. We compete to win, and we put player development first.</p>
             <div className="actions"><a className="button" href="#teams">Meet the teams</a><a className="button quiet" href="#schedule">View schedule</a></div>
           </div>
         </section>
@@ -29,6 +47,11 @@ export default function GalaxyFC() {
             <ul id="next-events" className="event-list next-events" hidden></ul>
             <a className="button quiet" href="#schedule">Full schedule</a>
           </div>
+        </section>
+        <section className="shell home-section" aria-labelledby="program-title-home">
+          <h2 id="program-title-home">About Galaxy</h2>
+          <p className="lead">Galaxy is the 9U girls program at the Baltimore Bays, with two teams: Galaxy Blue and Galaxy Grey. Over the season, we want every player to improve, build confidence, and look forward to playing again.</p>
+          <a className="text-link" href="#about">Meet the coaches and read our standards</a>
         </section>
         <section className="shell home-teams" id="teams">
           <h2>Our Teams</h2>
@@ -43,6 +66,40 @@ export default function GalaxyFC() {
             </article>
           </div>
         </section>
+        <section className="shell home-section" aria-labelledby="home-news-title">
+          <h2 id="home-news-title">Galaxy News</h2>
+          <NewsList items={news.slice(0, 2)} />
+          <a className="text-link" href="#news">All news</a>
+        </section>
+        <section className="join-band" aria-labelledby="join-band-title">
+          <div className="shell join-band-inner">
+            <div><h2 id="join-band-title">Want to play for Galaxy?</h2><p>See how to get in touch with our coaches.</p></div>
+            <a className="button" href="#join">Join the Bays</a>
+          </div>
+        </section>
+      </div>
+      <div className="shell subpage" id="news-view" hidden>
+        <section className="panel" id="news"><h1>Galaxy News</h1><NewsList items={news} />
+        <a className="button quiet" href="https://www.facebook.com/profile.php?id=61577072935090">More on Facebook</a></section>
+      </div>
+      <div className="shell subpage" id="parents-view" hidden>
+        <section className="panel" id="parents"><h1>Parent Info</h1>
+        <p>The basics for Galaxy families, all in one place.</p>
+        <div className="info-grid">
+          <section><h2>Practices and games</h2><p>TeamSnap has the current practice times, game times, fields and any changes. Please mark whether your player can make it.</p><div className="info-links"><a className="text-link" href="https://go.teamsnap.com/">Open TeamSnap</a><a className="text-link" href="#schedule">Upcoming schedule</a></div></section>
+          <section><h2>What to bring</h2><ul><li>Soccer ball</li><li>Cleats and shin guards</li><li>Water bottle</li><li>Full uniform on game days</li><li>Layers when it’s cold</li></ul></section>
+          <section><h2>Who to ask</h2><p>Start with your team manager: <strong>Shannon Nicklas</strong> for Galaxy Blue, or <strong>Leeanna Loewe</strong> for Galaxy Grey. Talk to a coach privately about playing time or development.</p></section>
+          <section><h2>On the sideline</h2><p>Cheer for the whole team and let the players make their own decisions. Give referees and opponents the same respect you’d want for our girls.</p><a className="text-link" href="#standards">Read our standards</a></section>
+          <section><h2>Practice at home</h2><p>Short sessions she can do in a driveway, garage or yard.</p><a className="text-link" href="#training">At-home training</a></section>
+        </div></section>
+      </div>
+      <div className="shell subpage" id="join-view" hidden>
+        <section className="panel" id="join"><p className="eyebrow">9U GIRLS SOCCER</p><h1>Join the Bays</h1>
+        <p>Is your daughter interested in playing for Galaxy? We’d love to hear from you.</p>
+        {/* Interest form goes here. Replace the notice below when it's ready. */}
+        <div className="notice"><h2>Interest form coming soon</h2><p>Until then, send us a message on Facebook. Tell us your daughter’s age group and where she has played before, if anywhere.</p><a className="button" href="https://www.facebook.com/profile.php?id=61577072935090">Message us on Facebook</a></div>
+        <h2>Get to know us first</h2>
+        <div className="info-links"><a className="text-link" href="#about">Coaches and standards</a><a className="text-link" href="#teams">Our teams</a><a className="text-link" href="#schedule">Upcoming games</a></div></section>
       </div>
       <div className="shell subpage" id="schedule-view" hidden>
         <section className="panel" id="schedule"><p className="eyebrow">TEAMSNAP · EASTERN TIME</p><h1>Team Schedule</h1>
