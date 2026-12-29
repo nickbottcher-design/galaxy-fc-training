@@ -99,6 +99,10 @@ export const rosters = {
       "Emilee L."
     ],
     [
+      "28",
+      "Jojo J."
+    ],
+    [
       "29",
       "Riley C."
     ],
