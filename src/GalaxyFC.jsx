@@ -52,7 +52,7 @@ export default function GalaxyFC() {
         <section className="shell home-section" aria-labelledby="program-title-home">
           <h2 id="program-title-home">About Galaxy</h2>
           <p className="lead">Galaxy is the 9U girls program at the Baltimore Bays, with two teams: Galaxy Blue and Galaxy Grey. Over the season, we want every player to improve, build confidence, and look forward to playing again.</p>
-          <a className="text-link" href="#about">Meet the coaches and read our standards</a>
+          <a className="text-link" href="#about">Read our club history, meet the coaches, and see our standards</a>
         </section>
         <section className="shell home-teams" id="teams">
           <h2>Our Teams</h2>
@@ -156,7 +156,26 @@ export default function GalaxyFC() {
       </section>
       </div>
       <div className="shell subpage" id="about-view" hidden>
-      <section className="panel" id="coaches"><p className="eyebrow">BALTIMORE BAYS GALAXY</p><h1 id="about">About Galaxy</h1><h2>Coaching Staff</h2><div className="staff">
+      <section className="panel" id="club-history">
+        <p className="eyebrow">BALTIMORE BAYS GALAXY</p><h1 id="about">About the Baltimore Bays</h1>
+        <h2>A Tradition of Soccer Excellence</h2>
+        <p>The Baltimore Bays Soccer Club was established in 2002, when the Soccer Club of Baltimore and the Baltimore Football Club came together to develop competitive players and teach the values of hard work, character, passion, and integrity.</p>
+        <p>Within a decade, the Bays had become one of the most accomplished youth soccer clubs in the United States while remaining rooted in the Baltimore community.</p>
+        <h2>Club History &amp; Highlights</h2>
+        <ul className="history-list">
+          <li><strong>Nine US Youth Soccer national championships</strong> between 2003 and 2011</li>
+          <li><strong>2008 U.S. Soccer Development Academy national champions</strong> (U-17/18)</li>
+          <li><strong>Ranked the No. 1 boys’ youth soccer club in America</strong> by Soccer America for four consecutive years, 2008–2011</li>
+          <li><strong>Founding partner of Baltimore Armour</strong> in 2015, one of four area clubs that created the program</li>
+          <li><strong>2025 U14 Girls national rankings champions:</strong> Bays Crush Premier 2012 finished the year No. 1 in the GotSport rankings and won the Maryland State Cup</li>
+          <li><strong>A pathway to the next level,</strong> with former players advancing to collegiate, professional, and U.S. national team soccer</li>
+        </ul>
+        <h2>The Next Generation</h2>
+        <p>Baltimore Bays Galaxy is proud to carry this tradition forward. Our goal is to develop confident, creative, and competitive soccer players while teaching lessons that extend beyond the field.</p>
+        <p>Every time our players put on the Baltimore Bays uniform, they represent their teammates, coaches, club, community, and family name. We are proud of the history that came before us and excited for the history our girls will make.</p>
+        <p className="history-motto"><strong>Win or Learn. Together We Grow.</strong></p>
+      </section>
+      <section className="panel" id="coaches"><h2>Coaching Staff</h2><div className="staff">
       <div><strong>Justin Nicklas</strong><p>Coach</p></div><div><strong>Nick Bottcher</strong><p>Coach</p></div><div><strong>Shannon Nicklas</strong><p>Galaxy Blue team manager</p></div>
       <div><strong>Leeanna Loewe</strong><p>Galaxy Grey team manager</p></div>
       </div></section>
