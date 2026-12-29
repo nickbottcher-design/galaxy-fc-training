@@ -54,6 +54,15 @@ export default function GalaxyFC() {
           <p className="lead">Galaxy is the 9U girls program at the Baltimore Bays, with two teams: Galaxy Blue and Galaxy Grey. Over the season, we want every player to improve, build confidence, and look forward to playing again.</p>
           <a className="text-link" href="#about">Meet the coaches and read our standards</a>
         </section>
+        <section className="shell bays-home" aria-labelledby="bays-home-title">
+          <div className="bays-home-inner">
+            <div>
+              <h2 id="bays-home-title">About the Baltimore Bays</h2>
+              <p>Founded in 2002, the Bays have won nine US Youth Soccer national championships and were ranked the top boys’ youth soccer club in America for four consecutive years. Galaxy is proud to be part of that tradition.</p>
+            </div>
+            <a className="button quiet" href="#about-bays">Explore our club history</a>
+          </div>
+        </section>
         <section className="shell home-teams" id="teams">
           <h2>Our Teams</h2>
           <div className="team-grid">
@@ -160,6 +169,43 @@ export default function GalaxyFC() {
       <div><strong>Justin Nicklas</strong><p>Coach</p></div><div><strong>Nick Bottcher</strong><p>Coach</p></div><div><strong>Shannon Nicklas</strong><p>Galaxy Blue team manager</p></div>
       <div><strong>Leeanna Loewe</strong><p>Galaxy Grey team manager</p></div>
       </div></section>
+      <section className="panel bays-history" id="about-bays" aria-labelledby="bays-history-title">
+        <header className="bays-history-intro">
+          <p className="eyebrow">ESTABLISHED 2002</p>
+          <h2 id="bays-history-title">About the Baltimore Bays</h2>
+          <h3>A Tradition of Soccer Excellence</h3>
+          <p>Established in 2002, the Baltimore Bays Soccer Club brought together the Soccer Club of Baltimore and the Baltimore Football Club with a shared vision of developing competitive soccer players while teaching the values of hard work, character, passion and integrity.</p>
+          <p>The Bays quickly became one of the most successful youth soccer organizations in the United States, earning national recognition while maintaining strong ties to the local community.</p>
+        </header>
+        <div className="bays-history-section">
+          <h3>Club History &amp; Highlights</h3>
+          <ul className="bays-highlights">
+            <li><strong className="bays-stat">9</strong><span>US Youth Soccer National Championships between 2003 and 2011.</span></li>
+            <li><strong className="bays-stat">2008</strong><span>U.S. Soccer Development Academy National Champions.</span></li>
+            <li><strong className="bays-stat">#1</strong><span>Ranked the #1 boys' youth soccer club in America by Soccer America for four consecutive years, from 2008 through 2011.</span></li>
+            <li><strong className="bays-stat">2015</strong><span>Helped establish Baltimore Armour.</span></li>
+            <li><strong className="bays-highlight-title">Player Development</strong><span>Developed players who have advanced to collegiate soccer, professional soccer and U.S. national team programs.</span></li>
+            <li><strong className="bays-highlight-title">Girls' Soccer</strong><span>Baltimore Bays Crush Premier 2012 Girls earned GotSport's #1 national ranking for U14 girls in 2025.</span></li>
+          </ul>
+        </div>
+        <div className="bays-generation">
+          <h3>The Next Generation</h3>
+          <p>Baltimore Bays Galaxy is proud to be part of this tradition and represent the next generation of Bays soccer players.</p>
+          <p>Our goal is to develop confident, creative and competitive soccer players while teaching life lessons that extend beyond the field.</p>
+          <p>Every time our players put on the Baltimore Bays uniform, they represent their teammates, coaches, club, community and family name.</p>
+          <p>We are proud of the history that came before us and excited about the history our girls have the opportunity to create.</p>
+          <p className="bays-motto">Win or Learn. Together We Grow.</p>
+        </div>
+        <div className="bays-history-links">
+          <a className="button" href="https://www.baltimorebays.net/">Official Baltimore Bays website</a>
+          <div className="bays-history-sources">
+            <span>Historical records:</span>
+            <a className="text-link" href="https://www.msysa.org/maryland-national-champions/">MSYSA</a>
+            <a className="text-link" href="https://old.socceramerica.com/publications/article/44995/2011-soccer-americas-best-boys-clubs.html">Soccer America</a>
+            <a className="text-link" href="https://home.gotsport.com/ria-champions-awards-rankings-champions-2025/">GotSport</a>
+          </div>
+        </div>
+      </section>
       <section className="panel" id="standards" aria-labelledby="standards-title">
         <h2 id="standards-title">Player, Parent &amp; Coach Standards</h2>
         <p><strong>Development before results</strong></p>
