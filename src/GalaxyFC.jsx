@@ -10,7 +10,7 @@ function NewsList({ items }) {
           {item.image && <img src={item.image.src} width="1200" height="840" alt={item.image.alt} loading="lazy" />}
           <p className="news-date">{item.date}</p>
           <h3>{item.title}</h3>
-          <p>{item.text}</p>
+          {[].concat(item.text).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           {item.link && <a className="text-link" href={item.link.href}>{item.link.label}</a>}
         </article>
       ))}
