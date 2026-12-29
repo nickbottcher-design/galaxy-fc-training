@@ -180,12 +180,12 @@ export default function GalaxyFC() {
         <div className="bays-history-section">
           <h3>Club History &amp; Highlights</h3>
           <ul className="bays-highlights">
+            <li><strong className="bays-stat">#1</strong><span>U14 girls team in the country: Bays Crush Premier 2012 finished 2025 on top of the GotSport national rankings and won the Maryland State Cup</span></li>
             <li><strong className="bays-stat">9</strong><span>US Youth Soccer national championships between 2003 and 2011</span></li>
-            <li><strong className="bays-stat">2008</strong><span>U.S. Soccer Development Academy national champions (U-17/18)</span></li>
+            <li><strong className="bays-stat">2008</strong><span>U.S. Soccer Development Academy national champions (U‑17/18)</span></li>
             <li><strong className="bays-stat">#1</strong><span>Boys’ youth soccer club in America, ranked by Soccer America for four consecutive years, 2008–2011</span></li>
             <li><strong className="bays-stat">2015</strong><span>Founding partner of Baltimore Armour, one of four area clubs that created the program</span></li>
             <li><strong className="bays-highlight-title">Player Development</strong><span>Former players have advanced to collegiate, professional, and U.S. national team soccer</span></li>
-            <li><strong className="bays-highlight-title">Girls’ Soccer</strong><span>Bays Crush Premier 2012 finished 2025 as the No. 1 U14 girls team in the GotSport national rankings and won the Maryland State Cup</span></li>
           </ul>
         </div>
         <div className="bays-generation">
@@ -195,7 +195,8 @@ export default function GalaxyFC() {
           <p className="bays-motto">Win or Learn. Together We Grow.</p>
         </div>
         <div className="bays-history-links">
-          <a className="button" href="https://www.baltimorebays.net/">Official Baltimore Bays website</a>
+          <a className="button" href="#join">Join Galaxy</a>
+          <a className="text-link" href="https://www.baltimorebays.net/">Official Baltimore Bays website</a>
           <div className="bays-history-sources">
             <span>Historical records:</span>
             <a className="text-link" href="https://www.msysa.org/maryland-national-champions/">MSYSA</a>
