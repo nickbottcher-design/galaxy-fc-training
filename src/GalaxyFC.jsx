@@ -174,26 +174,24 @@ export default function GalaxyFC() {
           <p className="eyebrow">ESTABLISHED 2002</p>
           <h2 id="bays-history-title">About the Baltimore Bays</h2>
           <h3>A Tradition of Soccer Excellence</h3>
-          <p>Established in 2002, the Baltimore Bays Soccer Club brought together the Soccer Club of Baltimore and the Baltimore Football Club with a shared vision of developing competitive soccer players while teaching the values of hard work, character, passion and integrity.</p>
-          <p>The Bays quickly became one of the most successful youth soccer organizations in the United States, earning national recognition while maintaining strong ties to the local community.</p>
+          <p>The Baltimore Bays Soccer Club was established in 2002, when the Soccer Club of Baltimore and the Baltimore Football Club came together to develop competitive players and teach the values of hard work, character, passion, and integrity.</p>
+          <p>Within a decade, the Bays had become one of the most accomplished youth soccer clubs in the United States while remaining rooted in the Baltimore community.</p>
         </header>
         <div className="bays-history-section">
           <h3>Club History &amp; Highlights</h3>
           <ul className="bays-highlights">
-            <li><strong className="bays-stat">9</strong><span>US Youth Soccer National Championships between 2003 and 2011.</span></li>
-            <li><strong className="bays-stat">2008</strong><span>U.S. Soccer Development Academy National Champions.</span></li>
-            <li><strong className="bays-stat">#1</strong><span>Ranked the #1 boys' youth soccer club in America by Soccer America for four consecutive years, from 2008 through 2011.</span></li>
-            <li><strong className="bays-stat">2015</strong><span>Helped establish Baltimore Armour.</span></li>
-            <li><strong className="bays-highlight-title">Player Development</strong><span>Developed players who have advanced to collegiate soccer, professional soccer and U.S. national team programs.</span></li>
-            <li><strong className="bays-highlight-title">Girls' Soccer</strong><span>Baltimore Bays Crush Premier 2012 Girls earned GotSport's #1 national ranking for U14 girls in 2025.</span></li>
+            <li><strong className="bays-stat">9</strong><span>US Youth Soccer national championships between 2003 and 2011</span></li>
+            <li><strong className="bays-stat">2008</strong><span>U.S. Soccer Development Academy national champions (U-17/18)</span></li>
+            <li><strong className="bays-stat">#1</strong><span>Boys’ youth soccer club in America, ranked by Soccer America for four consecutive years, 2008–2011</span></li>
+            <li><strong className="bays-stat">2015</strong><span>Founding partner of Baltimore Armour, one of four area clubs that created the program</span></li>
+            <li><strong className="bays-highlight-title">Player Development</strong><span>Former players have advanced to collegiate, professional, and U.S. national team soccer</span></li>
+            <li><strong className="bays-highlight-title">Girls’ Soccer</strong><span>Bays Crush Premier 2012 finished 2025 as the No. 1 U14 girls team in the GotSport national rankings and won the Maryland State Cup</span></li>
           </ul>
         </div>
         <div className="bays-generation">
           <h3>The Next Generation</h3>
-          <p>Baltimore Bays Galaxy is proud to be part of this tradition and represent the next generation of Bays soccer players.</p>
-          <p>Our goal is to develop confident, creative and competitive soccer players while teaching life lessons that extend beyond the field.</p>
-          <p>Every time our players put on the Baltimore Bays uniform, they represent their teammates, coaches, club, community and family name.</p>
-          <p>We are proud of the history that came before us and excited about the history our girls have the opportunity to create.</p>
+          <p>Baltimore Bays Galaxy is proud to carry this tradition forward. Our goal is to develop confident, creative, and competitive soccer players while teaching lessons that extend beyond the field.</p>
+          <p>Every time our players put on the Baltimore Bays uniform, they represent their teammates, coaches, club, community, and family name. We are proud of the history that came before us and excited for the history our girls will make.</p>
           <p className="bays-motto">Win or Learn. Together We Grow.</p>
         </div>
         <div className="bays-history-links">
