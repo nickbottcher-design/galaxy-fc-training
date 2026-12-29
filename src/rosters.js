@@ -21,6 +21,18 @@ export const rosters = {
       "Jade R."
     ],
     [
+      "11",
+      "Gia K."
+    ],
+    [
+      "14",
+      "Zyra A."
+    ],
+    [
+      "18",
+      "Emilee L."
+    ],
+    [
       "19",
       "Selah D."
     ],
@@ -39,10 +51,6 @@ export const rosters = {
     [
       "27",
       "Bella B."
-    ],
-    [
-      "99",
-      "Charlotte S."
     ]
   ],
   "grey": [
@@ -71,6 +79,10 @@ export const rosters = {
       "Gia K."
     ],
     [
+      "13",
+      "Harper J."
+    ],
+    [
       "14",
       "Zyra A."
     ],
@@ -89,6 +101,10 @@ export const rosters = {
     [
       "29",
       "Riley C."
+    ],
+    [
+      "99",
+      "Charlotte S."
     ]
   ]
 };
