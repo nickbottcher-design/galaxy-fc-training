@@ -4,6 +4,23 @@
 // "link" is optional: { href: '#schedule', label: 'See the schedule' }
 export const news = [
   {
+    date: 'December 31, 2026',
+    title: 'Baltimore Bays Galaxy: 2026 Year in Review',
+    text: [
+      'What a year for our Galaxy girls! 62 games. 33 wins. 234 goals. +98 goal differential. Two tournament championships.',
+      'We spent most of the spring and summer playing together as one team, going 13–6 and outscoring opponents 80–26. The girls built friendships and established a foundation for our program.',
+      'In the fall, we grew into two teams, giving our players more playing time and opportunities to develop.',
+      'Galaxy Blue: 13–8–3, two tournament championships.',
+      'Galaxy Grey: 7–9–3, a winning 5–3 EDP Futures league record, a positive goal differential.',
+      'Throughout the year, we competed against some of the strongest programs in Maryland and the surrounding states. We celebrated the wins, learned from the losses and identified areas where we need to improve.',
+      'In March, Galaxy Blue will head down to Richmond, Virginia, for the Jefferson Cup, one of our biggest challenges yet. We’re looking forward to seeing the girls test themselves against some great competition.',
+      'Our goals for 2027 remain the same: develop every player, encourage confidence and creativity, compete at a high level and help these girls grow as teammates and young people.',
+      'Thank you to our players, parents, coaches and team managers for everything you contributed throughout 2026. Happy New Year from our Galaxy family to yours!',
+      'Two Teams. One Galaxy. Win or Learn.'
+    ],
+    image: { src: 'news-2026-year-in-review.jpg', alt: 'Baltimore Bays Galaxy 2026 Year in Review: 62 games, 33 wins, 234 goals, +98 goal differential and 2 fall tournament championships' }
+  },
+  {
     date: 'December 30, 2026',
     title: 'Galaxy Blue finishes runners-up at the MSA Holiday Tournament',
     text: 'Galaxy Blue closed out the year as runners-up at the MSA Holiday Tournament in Edgewood. Way to go, girls!'
