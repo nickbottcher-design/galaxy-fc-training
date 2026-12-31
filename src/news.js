@@ -5,9 +5,8 @@
 export const news = [
   {
     date: 'December 30, 2026',
-    title: 'Galaxy Blue plays the MSA Holiday Tournament',
-    text: 'Galaxy Blue closes out the year with tournament games in Edgewood. Come out and cheer for the girls.',
-    link: { href: '#schedule', label: 'See the schedule' }
+    title: 'Galaxy Blue finishes runners-up at the MSA Holiday Tournament',
+    text: 'Galaxy Blue closed out the year as runners-up at the MSA Holiday Tournament in Edgewood. Way to go, girls!'
   },
   {
     date: 'December 2026',
