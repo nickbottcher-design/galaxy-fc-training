@@ -22,8 +22,13 @@ export const news = [
   },
   {
     date: 'December 30, 2026',
-    title: 'Galaxy Blue finishes runners-up at the MSA Holiday Tournament',
-    text: 'Galaxy Blue closed out the year as runners-up at the MSA Holiday Tournament in Edgewood. Way to go, girls!'
+    title: 'Galaxy Blue finishes as runners-up at the MSA Holiday Tournament',
+    text: [
+      'Galaxy Blue closed out 2026 with a second-place finish at the MSA Holiday Tournament in Edgewood!',
+      'These girls continue to battle, take steps forward and leave everything on the field. We’re proud of their effort and excited to see what they accomplish in 2027.',
+      'Way to go, Galaxy Blue!'
+    ],
+    image: { src: 'news-msa-holiday-tournament.jpg', alt: 'Galaxy Blue players making silly faces and wearing their runner-up medals' }
   },
   {
     date: 'December 2026',
