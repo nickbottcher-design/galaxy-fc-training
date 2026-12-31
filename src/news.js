@@ -1,6 +1,6 @@
 // Newest first. To add a story, copy one { ... } block to the top and change the words.
 // "text" can be one paragraph, or a list of paragraphs in [ ]
-// "image" is optional: { src: 'photo.jpg', alt: 'What the photo shows' }, with the photo saved in the public folder
+// "image" is optional: { src: 'photo.jpg', alt: 'What the photo shows' }, with the photo saved in the public folder. Add small: true to show it smaller (good for tall graphics)
 // "link" is optional: { href: '#schedule', label: 'See the schedule' }
 export const news = [
   {
@@ -18,7 +18,7 @@ export const news = [
       'Thank you to our players, parents, coaches and team managers for everything you contributed throughout 2026. Happy New Year from our Galaxy family to yours!',
       'Two Teams. One Galaxy. Win or Learn.'
     ],
-    image: { src: 'news-2026-year-in-review.jpg', alt: 'Baltimore Bays Galaxy 2026 Year in Review: 62 games, 33 wins, 234 goals, +98 goal differential and 2 fall tournament championships' }
+    image: { src: 'news-2026-year-in-review.jpg', alt: 'Baltimore Bays Galaxy 2026 Year in Review: 62 games, 33 wins, 234 goals, +98 goal differential and 2 fall tournament championships', small: true }
   },
   {
     date: 'December 30, 2026',

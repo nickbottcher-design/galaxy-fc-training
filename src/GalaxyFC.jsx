@@ -7,7 +7,7 @@ function NewsList({ items }) {
     <div className="news-list">
       {items.map(item => (
         <article className="news-item" key={item.title}>
-          {item.image && <img src={item.image.src} width="1200" height="840" alt={item.image.alt} loading="lazy" />}
+          {item.image && <img className={item.image.small ? 'news-img-small' : undefined} src={item.image.src} width="1200" height="840" alt={item.image.alt} loading="lazy" />}
           <p className="news-date">{item.date}</p>
           <h3>{item.title}</h3>
           {[].concat(item.text).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
