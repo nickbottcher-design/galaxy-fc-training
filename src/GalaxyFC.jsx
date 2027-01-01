@@ -130,7 +130,7 @@ export default function GalaxyFC() {
       </div>
       <h2 className="block-title">Study the game</h2>
       <div className="program-list">
-        <a href="#tactics"><strong>Tactics and Positions</strong><span>Learn the 2-3-1: what every position does, how the team moves, and a quick quiz.</span></a>
+        <a href="#tactics"><strong>How Galaxy Plays</strong><span>Positions and jobs, team words, how we move together, and a quick quiz.</span></a>
       </div>
       </section>
       <section className="panel training" id="position-training"><p className="eyebrow">AT-HOME TRAINING</p><h1>30-Day Training Program</h1><p>One short session a day that a parent can run. You don’t need to know soccer: each day tells you what to set up, what to do and what to say.</p>
@@ -153,45 +153,72 @@ export default function GalaxyFC() {
       <div className="shell subpage" id="tactics-view" hidden>
       <section className="panel" id="tactics">
         <p className="eyebrow">STUDY THE GAME</p>
-        <h1>Tactics and Positions</h1>
-        <p>We play 7v7 in a 2-3-1: two center backs, three midfielders and one striker, plus the goalkeeper. Every player learns every role, so she understands how her teammates think and move.</p>
-        <p><strong>Our team idea:</strong> get wide when we have the ball. Get connected when we lose it. Move after passing, talk to each other, and be ready for the next play.</p>
-        <div className="actions"><a className="button" href="/galaxy-2-3-1-guide.pdf" target="_blank" rel="noopener">Print the guide (PDF)</a><a href="#training" className="button quiet">All training</a></div>
+        <h1>How Galaxy Plays</h1>
+        <p className="big-idea">Get wide when we have the ball.<br />Get compact when we lose it.</p>
+        <p>That’s the whole idea. Everything on this page helps her do those two things. We play 7v7, and every player learns every position.</p>
+        <div className="info-links"><a className="text-link" href="#positions-jobs">Positions and jobs</a><a className="text-link" href="#team-words">Team words</a><a className="text-link" href="#field-thirds">Field thirds</a><a className="text-link" href="#lose-the-ball">When we lose it</a><a className="text-link" href="#game-situations">What would you do?</a><a className="text-link" href="#tactics-quiz">Quiz</a><a className="text-link" href="#parent-guide">For parents</a></div>
+        <div className="actions"><a className="button" href="/galaxy-player-cards.pdf" target="_blank" rel="noopener">Print the player cards (PDF)</a><a href="#training" className="button quiet">All training</a></div>
       </section>
-      <section className="panel" aria-labelledby="tactics-roles-title">
-        <h2 id="tactics-roles-title">Know Your Role</h2>
-        <p>Tap a player to see her job. Then tap a game moment to see how the whole team moves. We attack toward the top.</p>
-        <div id="tactics-phases" className="switch" role="group" aria-label="Choose a game moment"></div>
-        <p id="tactics-phase-text" className="phase-text" aria-live="polite"></p>
+      <section className="panel" id="positions-jobs">
+        <h2>Positions and Jobs</h2>
+        <p>Tap a player to see her job. Then change who has the ball and watch the team move. We attack toward the top.</p>
+        <div id="tactics-moments" className="switch" role="group" aria-label="Who has the ball"></div>
+        <div id="tactics-sides" className="switch" role="group" aria-label="Where the ball is"></div>
+        <p id="tactics-moment-text" className="moment-text" aria-live="polite"></p>
         <div className="tactics-grid">
           <div id="tactics-board" className="tactics-board" role="group" aria-label="Choose a position"></div>
           <div id="tactics-role" className="tactics-role" aria-live="polite"></div>
         </div>
+        <p className="after-list">This shows the idea, not an exact spot to stand on.</p>
       </section>
-      <section className="panel" aria-labelledby="tactics-situations-title">
-        <h2 id="tactics-situations-title">What Would You Do?</h2>
-        <p>Three moments that come up in every game. Solid arrows are passes, dashed arrows are runs, and a red X is an opponent. These are examples. Choose based on what the other team gives you.</p>
-        <div id="tactics-situations"></div>
+      <section className="panel" id="team-words">
+        <h2>Team Words</h2>
+        <p>These are the eight words she’ll hear most. Say your teammate’s name first, and talk before the ball arrives.</p>
+        <div className="word-columns"><div id="words-have"></div><div id="words-they"></div></div>
+        <p className="moment-text">Slide means the players move. Switch means the ball moves.</p>
+        <div id="words-more" className="days"></div>
       </section>
-      <section className="panel" aria-labelledby="tactics-quiz-title">
-        <h2 id="tactics-quiz-title">Quiz Yourself</h2>
+      <section className="panel" id="field-thirds">
+        <h2>Field Thirds</h2>
+        <p>What’s smart depends on where you are. Know where you are, scan, then decide.</p>
+        <div id="thirds-list" className="thirds"></div>
+      </section>
+      <section className="panel" id="lose-the-ball">
+        <h2>When We Lose the Ball</h2>
+        <p>The next three seconds matter most: react, talk and stay connected. Then ask one question.</p>
+        <p className="big-idea">Can we press together?</p>
+        <div className="choices">
+          <section><h3>Yes: press</h3><p>The closest player goes to the ball. Teammates move up with her, and we try to win it back early.</p></section>
+          <section><h3>No: recover</h3><p>Get goal-side and back into our shape. Slow them down, protect the middle and push them wide.</p></section>
+        </div>
+        <p className="after-list"><strong>Near our own goal:</strong> tuck in, block shots and clear the ball out of danger.</p>
+      </section>
+      <section className="panel" id="game-situations">
+        <h2>What Would You Do?</h2>
+        <p>Look at the picture, say your answer, then check. Solid arrows are passes, dashed arrows are runs, and a red X is an opponent.</p>
+        <div id="situation-list"></div>
+      </section>
+      <section className="panel" id="tactics-quiz">
+        <h2>Quiz</h2>
         <p>Say your answer out loud, then tap the question to check.</p>
-        <div id="tactics-quiz" className="days"></div>
+        <div id="quiz-list" className="days"></div>
       </section>
       <section className="panel" aria-labelledby="tactics-videos-title">
-        <h2 id="tactics-videos-title">Watch and Talk</h2>
-        <p>Watch five to ten minutes together, pause, and let her explain what she sees. Each video starts at the part to watch first.</p>
+        <h2 id="tactics-videos-title">Videos</h2>
+        <p>Watch five to ten minutes together. Each video starts at the part to watch first.</p>
         <div id="tactics-videos"></div>
-        <p className="after-list">These videos are optional and aren’t official Bays coaching. Parents should preview them first.</p>
+        <p className="after-list">These are optional and aren’t official Bays coaching. Words may differ from ours, so please preview them first.</p>
       </section>
-      <section className="panel" aria-labelledby="tactics-words-title">
-        <h2 id="tactics-words-title">Words to Know</h2>
-        <dl id="tactics-words" className="winter-timing"></dl>
-      </section>
-      <section className="panel" aria-labelledby="tactics-parents-title">
-        <h2 id="tactics-parents-title">For Parents</h2>
-        <p>Keep it positive and low-pressure. Ask: What did you notice? Where could you move to help? What would you try next time?</p>
-        <p>At games, cheer the effort and leave the tactics to the coaches.</p>
+      <section className="panel" id="parent-guide">
+        <h2>For Parents</h2>
+        <p>You don’t need to know soccer to help. Pick one section, spend five minutes, and let her explain it to you.</p>
+        <div className="info-grid">
+          <section><h3>Good questions to ask</h3><ul><li>What did you notice?</li><li>Where could you move to help?</li><li>What would you try next time?</li></ul></section>
+          <section><h3>On game day</h3><ul><li>Cheer for effort, good ideas and helping teammates.</li><li>Leave the tactics to the coaches, so she hears one voice.</li><li>Mistakes are part of it. Win or learn.</li></ul></section>
+          <section><h3>7v7 rules worth knowing</h3><ul><li><strong>Build-out line:</strong> on goal kicks, and when the goalkeeper picks up the ball, the other team backs up behind this line. It gives us room to pass out.</li><li><strong>No punting:</strong> goalkeepers pass, throw or roll the ball.</li><li><strong>No heading</strong> at this age.</li></ul></section>
+          <section><h3>Why she changes positions</h3><p>Playing different spots helps her understand what her teammates need. It’s part of learning at this age.</p></section>
+        </div>
+        <p>Rules can vary a little by league and tournament.</p>
       </section>
       </div>
       <div className="shell subpage" id="winter-view" hidden>

@@ -294,13 +294,17 @@ progress { width: 100%; height: 12px; accent-color: var(--blue); margin-bottom: 
 }
 
 /* Tactics */
-.panel p.phase-text { min-height: 3rem; margin: 1rem 0; color: var(--ink); font-weight: 650; }
+.panel p.big-idea { margin-block: 1rem; color: var(--blue); font-size: clamp(1.3rem, 3vw, 1.75rem); font-weight: 850; line-height: 1.25; letter-spacing: -.02em; }
+.panel p.moment-text { margin: 1rem 0; color: var(--ink); font-weight: 650; }
+#tactics .info-links { margin-bottom: 1rem; }
+#tactics-sides { margin-top: .55rem; }
 .tactics-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 1.5rem 2rem; align-items: start; }
 .tactics-board { position: relative; overflow: hidden; background: #2f704b; border-radius: 10px; }
 .tactics-board svg, .situation-field { display: block; width: 100%; height: auto; }
 .field-line { fill: none; stroke: #ffffffa6; stroke-width: 1.2; }
 .board-player, .board-ball, .board-opponent { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; transition: left .5s ease, top .5s ease; }
 .board-player { width: 46px; height: 46px; padding: 0; background: var(--blue); color: white; border: 2px solid white; font-size: .82rem; font-weight: 800; }
+.board-player small { position: absolute; top: calc(100% + 2px); left: 50%; transform: translateX(-50%); padding: .05rem .35rem; background: #ffd24a; color: var(--navy-deep); border-radius: 3px; font-size: .72rem; line-height: 1.3; white-space: nowrap; }
 .board-player.keeper { background: #f4b547; color: var(--ink); }
 .board-player[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--navy-deep), 0 0 0 7px white; }
 .board-player:focus-visible { outline-color: white; outline-offset: 8px; }
@@ -313,6 +317,30 @@ progress { width: 100%; height: 12px; accent-color: var(--blue); margin-bottom: 
 .role-jobs dt { color: var(--blue); font-weight: 800; }
 .role-jobs dd { margin: .15rem 0 0; }
 .panel p.role-remember { color: var(--ink); }
+.panel p.role-job { color: var(--ink); font-size: 1.1rem; font-weight: 650; }
+.panel p.role-now { padding: .65rem .85rem; background: #ffeeb5; border-radius: 6px; color: var(--ink); }
+.word-columns, .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; margin-top: 1rem; }
+.word-columns h3, .choices h3 { font-size: 1.3rem; letter-spacing: -.02em; }
+.word-list { margin: 0; }
+.word-list div { display: grid; grid-template-columns: 6rem 1fr; gap: .75rem; padding-block: .6rem; border-top: 1px solid var(--line); }
+.word-list dt { color: var(--blue); font-weight: 800; }
+.word-list dd { margin: 0; }
+.choices section { padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+.choices p:last-child { margin: 0; }
+.thirds { max-width: 720px; margin-top: 1rem; overflow: hidden; border-radius: 10px; }
+.third { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; padding: 1.1rem 1.25rem; color: white; }
+.third + .third { border-top: 2px solid white; }
+.third.attacking { background: #1b6b35; }
+.third.middle { background: var(--blue); }
+.third.defensive { background: #a62029; }
+.third h3 { grid-column: 1 / -1; margin: 0; font-size: 1.35rem; letter-spacing: -.02em; }
+.third h3 small { margin-left: .6rem; font-size: .9rem; font-weight: 500; letter-spacing: 0; }
+.third h4 { margin: 0 0 .25rem; }
+.third ul { margin: 0; padding-left: 1.15rem; }
+.situation .situation-question { color: var(--ink); font-weight: 650; }
+.answer summary { width: fit-content; cursor: pointer; padding-block: .5rem; color: var(--blue); font-weight: 750; }
+#parent-guide .info-grid h3 { font-size: 1.25rem; letter-spacing: -.02em; }
+#parent-guide li + li { margin-top: .35rem; }
 .situation { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 1rem 1.75rem; align-items: center; padding-block: 1.25rem; border-top: 1px solid var(--line); }
 .situation h3 { font-size: 1.4rem; letter-spacing: -.025em; }
 .situation p:last-child { margin-bottom: 0; }
@@ -327,7 +355,7 @@ progress { width: 100%; height: 12px; accent-color: var(--blue); margin-bottom: 
 .arrow.run { stroke-dasharray: 6 4; }
 .arrowhead { fill: #ffd27a; }
 @media (max-width: 760px) {
-  .tactics-grid, .situation { grid-template-columns: minmax(0, 1fr); }
+  .tactics-grid, .situation, .word-columns, .choices { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .board-player, .board-ball, .board-opponent { transition: none; }

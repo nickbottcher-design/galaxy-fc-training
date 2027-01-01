@@ -1,5 +1,5 @@
 import { element, videoPicker } from './drillCard.js';
-import { phases, questions, roles, situations, words } from './tacticsPlan.js';
+import { moreWords, moves, questions, roles, shapes, situations, teamWords, thirds } from './tacticsPlan.js';
 
 const fill = (id, ...nodes) => document.getElementById(id).replaceChildren(...nodes);
 
@@ -23,8 +23,23 @@ function fieldLines(width, height) {
   });
 }
 
+const mirrorKey = key => ({ LM: 'RM', RM: 'LM', LB: 'RB', RB: 'LB' })[key] || key;
+const mirrorSpot = ([x, ...rest]) => [100 - x, ...rest];
+
+function toggles(id, options, onPick) {
+  const buttons = options.map(([value, label]) => {
+    const button = element('button', label);
+    button.type = 'button';
+    button.addEventListener('click', () => onPick(value));
+    return button;
+  });
+  fill(id, ...buttons);
+  return current => buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(options[index][0] === current)));
+}
+
 function mountBoard() {
-  let phase = phases[0];
+  let moment = 'start';
+  let side = 'left';
   let role = 'CM';
   const board = document.getElementById('tactics-board');
   const lines = svg('svg', { viewBox: '0 0 300 360', 'aria-hidden': 'true' });
@@ -35,27 +50,26 @@ function mountBoard() {
   opponent.setAttribute('aria-hidden', 'true');
 
   const players = Object.entries(roles).map(([key, { name }]) => {
-    const button = element('button', key, key === 'GK' ? 'board-player keeper' : 'board-player');
+    const button = element('button', '', key === 'GK' ? 'board-player keeper' : 'board-player');
+    const move = element('small');
     button.type = 'button';
-    button.setAttribute('aria-label', name);
+    button.append(element('span', key), move);
     button.addEventListener('click', () => {
       role = key;
       render();
     });
-    return [key, button];
+    return { key, name, button, move };
   });
-  board.replaceChildren(lines, opponent, ...players.map(([, button]) => button), ball);
+  board.replaceChildren(lines, opponent, ball, ...players.map(({ button }) => button));
 
-  const phaseButtons = phases.map(item => {
-    const button = element('button', item.name);
-    button.type = 'button';
-    button.addEventListener('click', () => {
-      phase = item;
-      render();
-    });
-    return button;
+  const showMoment = toggles('tactics-moments', [['start', 'Starting shape'], ['have', 'We have the ball'], ['they', 'They have the ball']], value => {
+    moment = value;
+    render();
   });
-  fill('tactics-phases', ...phaseButtons);
+  const showSide = toggles('tactics-sides', [['left', 'Ball on the left'], ['right', 'Ball on the right']], value => {
+    side = value;
+    render();
+  });
 
   function place(node, spot) {
     node.hidden = !spot;
@@ -65,20 +79,31 @@ function mountBoard() {
   }
 
   function render() {
-    for (const [key, button] of players) {
-      place(button, phase.spots[key]);
+    const shape = shapes[moment];
+    const mirrored = moment !== 'start' && side === 'right';
+    const spotFor = key => (mirrored ? mirrorSpot(shape.spots[mirrorKey(key)]) : shape.spots[key]);
+    for (const { key, name, button, move } of players) {
+      const spot = spotFor(key);
+      place(button, spot);
+      move.textContent = spot[2] || '';
+      move.hidden = !spot[2];
+      button.setAttribute('aria-label', name + (spot[2] ? ': ' + spot[2] : ''));
       button.setAttribute('aria-pressed', String(key === role));
     }
-    place(ball, phase.ball);
-    place(opponent, phase.opponent);
-    phaseButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(phases[index] === phase)));
-    document.getElementById('tactics-phase-text').textContent = phase.text;
+    for (const [node, spot] of [[ball, shape.ball], [opponent, shape.opponent]]) place(node, spot && (mirrored ? mirrorSpot(spot) : spot));
+    showMoment(moment);
+    showSide(side);
+    document.getElementById('tactics-sides').hidden = moment === 'start';
+    document.getElementById('tactics-moment-text').textContent = shape.text;
 
     const details = roles[role];
+    const word = spotFor(role)[2];
+    const now = element('p', '', 'role-now');
+    if (word) now.append(element('strong', word + ': '), moves[word]);
     const jobs = element('dl', '', 'role-jobs');
-    for (const { key, name } of phases.slice(1)) {
-      const row = element('div', '', key === phase.key ? 'current' : '');
-      row.append(element('dt', name), element('dd', details[key]));
+    for (const [key, label] of [['have', 'When we have the ball'], ['they', 'When they have the ball']]) {
+      const row = element('div', '', key === moment ? 'current' : '');
+      row.append(element('dt', label), element('dd', details[key]));
       jobs.append(row);
     }
     const remember = element('p', '', 'role-remember');
@@ -86,9 +111,34 @@ function mountBoard() {
     const [href, label] = details.practice || ['#position-training', '30-day position program'];
     const link = element('a', 'Practice at home: ' + label, 'text-link');
     link.href = href;
-    fill('tactics-role', element('h3', details.name), jobs, remember, link);
+    fill('tactics-role', element('h3', details.name), element('p', details.job, 'role-job'), ...(word ? [now] : []), jobs, remember, link);
   }
   render();
+}
+
+function wordList(words) {
+  const list = element('dl', '', 'word-list');
+  list.append(...words.map(([word, meaning]) => {
+    const row = element('div');
+    row.append(element('dt', word), element('dd', meaning));
+    return row;
+  }));
+  return list;
+}
+
+function thirdCard({ key, name, where, have, they }) {
+  const card = element('section', '', 'third ' + key);
+  const heading = element('h3', name);
+  heading.append(element('small', where));
+  const column = (label, items) => {
+    const box = element('div');
+    const list = element('ul');
+    list.append(...items.map(item => element('li', item)));
+    box.append(element('h4', label), list);
+    return box;
+  };
+  card.append(heading, column('With the ball', have), column('Without the ball', they));
+  return card;
 }
 
 function diagram({ alt, spots, opponents, ball, arrows }, index) {
@@ -115,20 +165,30 @@ function diagram({ alt, spots, opponents, ball, arrows }, index) {
 
 export function mountTactics() {
   mountBoard();
-  fill('tactics-situations', ...situations.map((situation, index) => {
+  fill('thirds-list', ...thirds.map(thirdCard));
+  for (const [id, label, words] of [['words-have', 'With the ball', teamWords.have], ['words-they', 'Without the ball', teamWords.they]]) {
+    fill(id, element('h3', label), wordList(words));
+  }
+  fill('words-more', ...moreWords.map(([label, words]) => {
+    const details = element('details');
+    const body = element('div', '', 'session');
+    body.append(wordList(words));
+    details.append(element('summary', 'More words: ' + label.toLowerCase()), body);
+    return details;
+  }));
+  fill('situation-list', ...situations.map((situation, index) => {
     const card = element('section', '', 'situation');
     const text = element('div');
-    const think = element('p');
-    think.append(element('strong', 'Think: '), situation.think);
-    text.append(element('h3', situation.name), element('p', situation.text), think);
+    const answer = element('details', '', 'answer');
+    answer.append(element('summary', 'Show the answer'), element('p', situation.text));
+    text.append(element('h3', situation.name), element('p', situation.question, 'situation-question'), answer);
     card.append(diagram(situation, index), text);
     return card;
   }));
-  fill('tactics-quiz', ...questions.map(([question, answer]) => {
+  fill('quiz-list', ...questions.map(([question, answer]) => {
     const details = element('details');
     details.append(element('summary', question), element('p', answer, 'session'));
     return details;
   }));
-  fill('tactics-words', ...words.flatMap(([word, meaning]) => [element('dt', word), element('dd', meaning)]));
   fill('tactics-videos', videoPicker('tactics'));
 }
