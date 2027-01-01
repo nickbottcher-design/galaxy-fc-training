@@ -51,8 +51,8 @@ export const news = [
     image: { src: 'news-columbia-fall-classic.jpg', alt: 'Galaxy Blue players and coaches wearing medals with the championship trophy' }
   },
   {
-    date: 'Through January 24, 2027',
-    title: 'Winter at-home program is underway',
+    date: 'Start any week',
+    title: 'At-home winter program',
     text: 'Eight weeks of short sessions players can do at home: 30 minutes, three days a week, with a ball and a few cones.',
     link: { href: '#winter', label: 'Open the program' }
   }

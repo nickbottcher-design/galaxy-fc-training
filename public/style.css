@@ -120,16 +120,15 @@ progress { width: 100%; height: 12px; accent-color: var(--blue); margin-bottom: 
 .winter-timing dd { margin: 0; }
 .winter-week { border: 1px solid var(--line); border-radius: 6px; margin-top: .65rem; }
 .winter-week summary { cursor: pointer; font-weight: 800; color: var(--blue); padding: .85rem; }
-.winter-dates { display: block; margin-left: 1rem; font-size: .9rem; color: var(--muted); font-weight: 600; }
-.winter-sessions, .winter-tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
-.winter-sessions { padding: .85rem; }
+.winter-tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.winter-sessions { display: grid; gap: .6rem; padding: 0 .85rem .85rem; }
 .winter-tips { margin: 1rem 0; }
-.winter-session, .winter-tips section { background: var(--paper); border-radius: 6px; padding: .85rem; }
-.winter-session h3, .winter-tips h3 { font-size: 1.23rem; }
-.winter-session h4 { margin: .75rem 0 .25rem; font-size: .9rem; }
-.winter-session p:last-child, .winter-tips p:last-child { margin-bottom: 0; }
+.winter-tips section { background: var(--paper); border-radius: 6px; padding: .85rem; }
+.winter-session { background: var(--paper); border-radius: 6px; }
+.winter-tips h3 { font-size: 1.23rem; }
+.winter-tips p:last-child { margin-bottom: 0; }
 @media (max-width: 760px) {
-  .winter-sessions, .winter-tips { grid-template-columns: minmax(0, 1fr); }
+  .winter-tips { grid-template-columns: minmax(0, 1fr); }
 }
 
 .standards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: 1.25rem; }
@@ -212,4 +211,84 @@ progress { width: 100%; height: 12px; accent-color: var(--blue); margin-bottom: 
   .bays-home-inner { align-items: flex-start; flex-direction: column; gap: 1rem; }
   .bays-highlights { grid-template-columns: minmax(0, 1fr); }
   .bays-home .button, .bays-history-links .button { white-space: normal; text-align: center; }
+}
+
+/* Drill details and videos */
+.winter-week .winter-session > summary { color: var(--ink); }
+.session-drills { display: block; margin-left: 1rem; color: var(--muted); font-size: .9rem; font-weight: 500; }
+.drill { margin: 0 .85rem; padding-block: 1.25rem; border-top: 1px solid #c3cfe1; }
+.drill h3 { margin-bottom: .35rem; font-size: 1.4rem; letter-spacing: -.025em; }
+.panel p.drill-time { margin-bottom: .35rem; color: var(--blue); font-size: .9rem; font-weight: 800; }
+.drill-body { max-width: 68ch; }
+.panel p.drill-setup { color: var(--ink); }
+.drill-steps { margin: 0 0 1rem; padding-left: 1.4rem; }
+.drill-steps li + li { margin-top: .3rem; }
+.drill-notes { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1rem; margin: 0 0 1rem; }
+.drill-notes dt { font-weight: 800; }
+.drill-notes dd { margin: 0; }
+.panel p.video-heading { margin-bottom: .5rem; color: var(--ink); font-weight: 800; }
+.video-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; max-width: 720px; }
+.video-option { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; background: white; color: var(--ink); border: 1px solid #a4b3cd; border-radius: 6px; }
+.video-option:hover { border-color: var(--blue); }
+.video-option[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+.video-option img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--line); }
+.video-text { padding: .55rem .65rem; line-height: 1.3; }
+.video-text :is(strong, small) { display: block; }
+.video-text strong { font-size: .92rem; }
+.video-text small { margin-top: .2rem; color: var(--muted); font-size: .82rem; }
+.video-player { max-width: 720px; }
+.video-player iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: .75rem; border: 0; border-radius: 6px; background: var(--navy-deep); }
+.session .complete { margin-top: 1rem; }
+.skill-videos { border-top: 1px solid var(--line); }
+.skill-videos summary { cursor: pointer; padding: .85rem 0; font-weight: 800; }
+.skill-count { margin-left: .6rem; color: var(--muted); font-size: .9rem; font-weight: 500; }
+.skill-videos .videos { padding: .2rem .2rem 1.2rem; }
+@media (max-width: 600px) {
+  .video-options { grid-template-columns: minmax(0, 1fr); }
+  .video-option { flex-direction: row; align-items: center; }
+  .video-option img { width: 38%; flex: none; }
+  .drill-notes { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .drill-notes dd { margin-bottom: .6rem; }
+}
+
+/* Goalkeeper program and two-day workout */
+.program-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: 1.25rem; }
+.program-list a { padding: 1rem; background: var(--paper); border: 1px solid #a4b3cd; border-radius: 6px; }
+.program-list a:hover { border-color: var(--blue); }
+.program-list :is(strong, span) { display: block; }
+.program-list strong { color: var(--blue); font-size: 1.1rem; }
+.program-list span { margin-top: .25rem; color: var(--muted); }
+.exercises summary { display: flex; justify-content: space-between; gap: 1rem; }
+.exercises summary::-webkit-details-marker { display: none; }
+.exercise-name { font-weight: 700; }
+.exercise-name::before { content: "+"; display: inline-block; width: 1.2rem; color: var(--blue); }
+.exercises details[open] .exercise-name::before { content: "–"; }
+.exercise-reps { color: var(--muted); text-align: right; }
+.block-title { margin-top: 1.75rem; font-size: 1.25rem; letter-spacing: -.02em; }
+.panel p.after-list { margin-top: 1.1rem; }
+.safety { margin-top: 0; }
+.safety ul, .plain-list { margin: 0; padding-left: 1.15rem; }
+:is(.safety, .plain-list) li + li { margin-top: .4rem; }
+.focus-list { margin: 1rem 0 2rem; padding-left: 1.4rem; }
+.focus-list li { padding-block: .4rem; }
+.focus-list span { display: block; color: var(--muted); }
+.tracker { width: 100%; max-width: 560px; border-collapse: collapse; }
+.tracker :is(th, td) { border-bottom: 1px solid var(--line); text-align: center; }
+.tracker label { display: grid; place-items: center; min-height: 44px; cursor: pointer; }
+.tracker input { width: 1.3rem; height: 1.3rem; accent-color: var(--blue); }
+.juggling { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .6rem; }
+.juggling label { font-size: .9rem; font-weight: 700; }
+.juggling input { display: block; width: 100%; min-height: 44px; margin-top: .25rem; padding: .4rem; border: 1px solid #a4b3cd; border-radius: 5px; font: inherit; font-size: 1rem; }
+@media (max-width: 760px) {
+  .program-list { grid-template-columns: minmax(0, 1fr); }
+  .juggling { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* 30-day program */
+.positions { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 1.25rem; }
+.how-to { max-width: 68ch; margin-bottom: 1rem; }
+.day-plan { padding-bottom: 1rem; border-bottom: 1px solid #c3cfe1; }
+@media (max-width: 900px) {
+  .positions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .position:last-child { grid-column: 1 / -1; }
 }
