@@ -7,12 +7,10 @@ export const players = [
     ['0DP8A85MELw', 'Alisson Becker', 'Brazil · Now', 0, 'How he comes out and stays big in a 1v1.'],
     ['Wh3mcKPscbA', 'Briana Scurry', 'USA · Legend', 0, 'Hear how she saved a penalty in the 1999 World Cup final.']
   ] },
-  { position: 'Center Back', videos: [
+  { position: 'Left and Right Back', note: 'Defend first, then help the attack.', videos: [
     ['5ZGJZOa4mb0', 'Naomi Girma', 'USA · Now', 0, 'Does she rush in, or wait for the right moment? This is from college.'],
     ['BLuUYzETmWM', 'Virgil van Dijk', 'Netherlands · Now', 0, 'How patient he is before he wins the ball.'],
-    ['M3U58VFoGhA', 'Paolo Maldini', 'Italy · Legend', 0, 'How far he stands from the attacker, and which way his body faces.']
-  ] },
-  { position: 'Outside Back', videos: [
+    ['M3U58VFoGhA', 'Paolo Maldini', 'Italy · Legend', 0, 'How far he stands from the attacker, and which way his body faces.'],
     ['w1rL2Yk9L2w', 'Lucy Bronze', 'England · Now', 0, 'Her advice on becoming a skillful player. Pick one tip to try.'],
     ['lvbBxy6E0RY', 'Achraf Hakimi', 'Morocco · Now', 0, 'When does he start his run forward?'],
     ['Th3QotHgv2Y', 'Philipp Lahm', 'Germany · Legend', 0, 'You don’t have to be the biggest. Watch where he stands.']
@@ -22,14 +20,14 @@ export const players = [
     ['YNHjAJCUaO4', 'Aitana Bonmatí', 'Spain · Now', 0, 'Does she look around before the ball gets to her?'],
     ['_LvxbobMGks', 'Xavi', 'Spain · Legend', 0, 'He teaches passing and control. Try one at home.']
   ] },
+  { position: 'Left and Right Mid', note: 'Great 1v1 moves for every position.', videos: [
+    ['Exn_QLdhVTc', 'Trinity Rodman', 'USA · Now', 0, 'How fast she changes direction.'],
+    ['O9cwYzCFxwY', 'Lionel Messi', 'Argentina · Now', 0, 'Tiny touches that keep the ball close.'],
+    ['253r6FlLedk', 'Marta', 'Brazil · Legend', 0, 'Her World Cup goals. Which move would you try?']
+  ] },
   { position: 'Striker', videos: [
     ['0os8T8C0Ccs', 'Alessia Russo', 'England · Now', 0, 'Where is she just before each goal?'],
     ['I4TnaHVfbxo', 'Harry Kane', 'England · Now', 0, 'He passes as well as he shoots. Find one great pass.'],
     ['ctzOPOD_Lwg', 'Mia Hamm', 'USA · Legend', 0, 'Three goals in one game. How does she run at defenders?']
-  ] },
-  { position: 'Winger and 1v1 Moves', note: 'Good for everyone, whatever position you play.', videos: [
-    ['Exn_QLdhVTc', 'Trinity Rodman', 'USA · Now', 0, 'How fast she changes direction.'],
-    ['O9cwYzCFxwY', 'Lionel Messi', 'Argentina · Now', 0, 'Tiny touches that keep the ball close.'],
-    ['253r6FlLedk', 'Marta', 'Brazil · Legend', 0, 'Her World Cup goals. Which move would you try?']
   ] }
 ];
