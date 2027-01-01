@@ -128,6 +128,10 @@ export default function GalaxyFC() {
         <a href="#position-training"><strong>30-Day Position Program</strong><span>Short daily drills for center mids, strikers, wingers, defenders and goalkeepers.</span></a>
         <a href="#videos"><strong>Skill Videos</strong><span>Every video, sorted by skill.</span></a>
       </div>
+      <h2 className="block-title">Study the game</h2>
+      <div className="program-list">
+        <a href="#tactics"><strong>Tactics and Positions</strong><span>Learn the 2-3-1: what every position does, how the team moves, and a quick quiz.</span></a>
+      </div>
       </section>
       <section className="panel training" id="position-training"><p className="eyebrow">AT-HOME TRAINING</p><h1>30-Day Training Program</h1><p>One short session a day that a parent can run. You don’t need to know soccer: each day tells you what to set up, what to do and what to say.</p>
       <ol className="plain-list how-to">
@@ -145,6 +149,50 @@ export default function GalaxyFC() {
       <div id="days" className="days"></div></div></section>
       <section className="panel challenge"><p className="eyebrow">WEEKLY CHALLENGE</p><h2>Scan before you receive</h2><p>Look over your shoulder before the ball gets to you. Spot the space, then take your first touch toward it.</p><div id="challenge-videos"></div></section>
       <section className="panel" id="videos"><h2>Skill Videos</h2><p>Pick a skill and choose a video. Coaches teach these a little differently, so use the one that makes sense to her.</p><div id="video-library"></div></section>
+      </div>
+      <div className="shell subpage" id="tactics-view" hidden>
+      <section className="panel" id="tactics">
+        <p className="eyebrow">STUDY THE GAME</p>
+        <h1>Tactics and Positions</h1>
+        <p>We play 7v7 in a 2-3-1: two center backs, three midfielders and one striker, plus the goalkeeper. Every player learns every role, so she understands how her teammates think and move.</p>
+        <p><strong>Our team idea:</strong> get wide when we have the ball. Get connected when we lose it. Move after passing, talk to each other, and be ready for the next play.</p>
+        <div className="actions"><a className="button" href="/galaxy-2-3-1-guide.pdf" target="_blank" rel="noopener">Print the guide (PDF)</a><a href="#training" className="button quiet">All training</a></div>
+      </section>
+      <section className="panel" aria-labelledby="tactics-roles-title">
+        <h2 id="tactics-roles-title">Know Your Role</h2>
+        <p>Tap a player to see her job. Then tap a game moment to see how the whole team moves. We attack toward the top.</p>
+        <div id="tactics-phases" className="switch" role="group" aria-label="Choose a game moment"></div>
+        <p id="tactics-phase-text" className="phase-text" aria-live="polite"></p>
+        <div className="tactics-grid">
+          <div id="tactics-board" className="tactics-board" role="group" aria-label="Choose a position"></div>
+          <div id="tactics-role" className="tactics-role" aria-live="polite"></div>
+        </div>
+      </section>
+      <section className="panel" aria-labelledby="tactics-situations-title">
+        <h2 id="tactics-situations-title">What Would You Do?</h2>
+        <p>Three moments that come up in every game. Solid arrows are passes, dashed arrows are runs, and a red X is an opponent. These are examples. Choose based on what the other team gives you.</p>
+        <div id="tactics-situations"></div>
+      </section>
+      <section className="panel" aria-labelledby="tactics-quiz-title">
+        <h2 id="tactics-quiz-title">Quiz Yourself</h2>
+        <p>Say your answer out loud, then tap the question to check.</p>
+        <div id="tactics-quiz" className="days"></div>
+      </section>
+      <section className="panel" aria-labelledby="tactics-videos-title">
+        <h2 id="tactics-videos-title">Watch and Talk</h2>
+        <p>Watch five to ten minutes together, pause, and let her explain what she sees. Each video starts at the part to watch first.</p>
+        <div id="tactics-videos"></div>
+        <p className="after-list">These videos are optional and aren’t official Bays coaching. Parents should preview them first.</p>
+      </section>
+      <section className="panel" aria-labelledby="tactics-words-title">
+        <h2 id="tactics-words-title">Words to Know</h2>
+        <dl id="tactics-words" className="winter-timing"></dl>
+      </section>
+      <section className="panel" aria-labelledby="tactics-parents-title">
+        <h2 id="tactics-parents-title">For Parents</h2>
+        <p>Keep it positive and low-pressure. Ask: What did you notice? Where could you move to help? What would you try next time?</p>
+        <p>At games, cheer the effort and leave the tactics to the coaches.</p>
+      </section>
       </div>
       <div className="shell subpage" id="winter-view" hidden>
       <section className="panel winter-intro" id="winter">

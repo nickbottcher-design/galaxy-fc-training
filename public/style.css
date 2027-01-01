@@ -292,3 +292,43 @@ progress { width: 100%; height: 12px; accent-color: var(--blue); margin-bottom: 
   .positions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .position:last-child { grid-column: 1 / -1; }
 }
+
+/* Tactics */
+.panel p.phase-text { min-height: 3rem; margin: 1rem 0; color: var(--ink); font-weight: 650; }
+.tactics-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 1.5rem 2rem; align-items: start; }
+.tactics-board { position: relative; overflow: hidden; background: #2f704b; border-radius: 10px; }
+.tactics-board svg, .situation-field { display: block; width: 100%; height: auto; }
+.field-line { fill: none; stroke: #ffffffa6; stroke-width: 1.2; }
+.board-player, .board-ball, .board-opponent { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; transition: left .5s ease, top .5s ease; }
+.board-player { width: 46px; height: 46px; padding: 0; background: var(--blue); color: white; border: 2px solid white; font-size: .82rem; font-weight: 800; }
+.board-player.keeper { background: #f4b547; color: var(--ink); }
+.board-player[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--navy-deep), 0 0 0 7px white; }
+.board-player:focus-visible { outline-color: white; outline-offset: 8px; }
+.board-opponent { display: grid; place-items: center; width: 38px; height: 38px; background: #b23a3a; color: white; border: 2px solid white; font-size: .82rem; font-weight: 800; }
+.board-ball { width: 15px; height: 15px; background: white; border: 3px solid var(--navy-deep); pointer-events: none; }
+.tactics-role h3 { letter-spacing: -.025em; }
+.role-jobs { margin: 0 0 1rem; }
+.role-jobs div { padding: .65rem .85rem; border-top: 1px solid var(--line); }
+.role-jobs .current { background: #e7edf7; border-radius: 6px; }
+.role-jobs dt { color: var(--blue); font-weight: 800; }
+.role-jobs dd { margin: .15rem 0 0; }
+.panel p.role-remember { color: var(--ink); }
+.situation { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 1rem 1.75rem; align-items: center; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.situation h3 { font-size: 1.4rem; letter-spacing: -.025em; }
+.situation p:last-child { margin-bottom: 0; }
+.situation-field { background: #2f704b; border-radius: 8px; }
+.token circle { fill: var(--blue); stroke: white; stroke-width: 1.5; }
+.token text { fill: white; font-size: 9px; font-weight: 800; text-anchor: middle; }
+.token.keeper circle { fill: #f4b547; }
+.token.keeper text { fill: var(--ink); }
+.token.opponent circle { fill: #b23a3a; }
+.token-ball { fill: white; stroke: var(--navy-deep); stroke-width: 2; }
+.arrow { fill: none; stroke: #ffd27a; stroke-width: 3; }
+.arrow.run { stroke-dasharray: 6 4; }
+.arrowhead { fill: #ffd27a; }
+@media (max-width: 760px) {
+  .tactics-grid, .situation { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-player, .board-ball, .board-opponent { transition: none; }
+}

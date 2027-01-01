@@ -1,6 +1,12 @@
 // YouTube videos by skill. To swap one, replace its id (the part after "v=" in the YouTube link).
 // Each entry: [id, label, channel, optional start time in seconds]
 export const skills = {
+  tactics: { name: 'Tactics: The 2-3-1', videos: [
+    ['BiCeN81hM5w', 'The 2-3-1 explained (U9 and U10)', 'Gabe Ramos · watch 0:31 to 2:02', 31],
+    ['L3vOXzJ3KYk', 'Setting up the 2-3-1', 'Coach KW · watch 1:21 to 4:54', 81],
+    ['PUWMX1GkpyI', '2-3-1 patterns of play', 'Rondo Coach · watch 7:30 to 12:45', 450],
+    ['gQLlp1pLb44', 'Press, don’t chase', 'Coach KW · watch 2:30 to 4:29', 150]
+  ] },
   dribbling: { name: 'Dribbling', videos: [
     ['vnngDOCy9C8', '6 simple cone weaves', 'Kreider Academy'],
     ['AaHfPr4O0Ts', '3 cone drills for beginners', 'Brosky'],
