@@ -119,14 +119,16 @@ export default function GalaxyFC() {
       <div className="shell subpage" id="training-view" hidden>
       <section className="panel" id="training">
       <h1>At-Home Training</h1>
-      <div className="actions"><a className="button" href="#winter">8-Week Winter Program</a><a className="button quiet" href="#position-training">30-Day Position Program</a></div>
+      <p>Every drill has a setup, steps, what to look for, and ways to make it easier or harder. Tap a video to see how it’s done.</p>
+      <div className="actions"><a className="button" href="#winter">8-Week Winter Program</a><a className="button quiet" href="#position-training">30-Day Position Program</a><a className="button quiet" href="#videos">Skill Videos</a></div>
       </section>
       <section className="panel training" id="position-training"><p className="eyebrow">AT-HOME TRAINING</p><h1>30-Day Training Program</h1><p>Pick a position, open a session and check off each day as you go. Progress saves in this browser.</p>
       <div id="positions" className="positions" aria-label="Choose a position"></div>
       <div id="program" hidden><div className="progress-line"><h3 id="program-title"></h3><span id="progress-label"></span></div><progress id="progress" aria-label="Training days completed" max="30" value="0"></progress>
       <div id="weeks" className="switch" aria-label="Choose a training week"></div>
       <div id="days" className="days"></div></div></section>
-      <section className="panel challenge"><p className="eyebrow">WEEKLY CHALLENGE</p><h2>Scan before you receive</h2><p>Look over your shoulder before the ball gets to you. Spot the space, then take your first touch toward it.</p></section>
+      <section className="panel challenge"><p className="eyebrow">WEEKLY CHALLENGE</p><h2>Scan before you receive</h2><p>Look over your shoulder before the ball gets to you. Spot the space, then take your first touch toward it.</p><div id="challenge-videos"></div></section>
+      <section className="panel" id="videos"><h2>Skill Videos</h2><p>Pick a skill and choose a video. Coaches teach these a little differently, so use the one that makes sense to her.</p><div id="video-library"></div></section>
       </div>
       <div className="shell subpage" id="winter-view" hidden>
       <section className="panel winter-intro" id="winter">
@@ -141,14 +143,15 @@ export default function GalaxyFC() {
         <h2 id="session-format-title">How to run each session</h2>
         <dl className="winter-timing">
           <dt>0–5 min</dt><dd>Warm up with easy dribbling. Mix in stops, turns, and a few short bursts once she’s moving comfortably.</dd>
-          <dt>5–13 min</dt><dd>Do the first drill. Start at a pace where she can control the ball.</dd>
-          <dt>13–21 min</dt><dd>Do the second drill. Use short sets with a quick reset between them.</dd>
+          <dt>5–13 min</dt><dd>Do the first drill: 45 seconds of work, 30 seconds of rest, six times. Start at a pace where she can control the ball.</dd>
+          <dt>13–21 min</dt><dd>Do the second drill with the same 45 seconds on and 30 seconds off. Watch a video together during a rest if she’s unsure.</dd>
           <dt>21–28 min</dt><dd>Play the challenge. Give her several short tries with time to reset.</dd>
           <dt>28–30 min</dt><dd>Walk, get water, and ask which move or touch she’d try in a game.</dd>
         </dl>
       </section>
       <section className="panel" aria-labelledby="winter-plan-title">
         <h2 id="winter-plan-title">The Eight-Week Plan</h2>
+        <p>Open a week, then a day. Each drill has steps, tips and videos.</p>
         <div id="winter-weeks"></div>
       </section>
       <section className="panel" aria-labelledby="winter-parents-title">

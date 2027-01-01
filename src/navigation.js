@@ -1,7 +1,7 @@
 export function mountNavigation() {
   const viewForHash = {
     home: 'home', teams: 'home', schedule: 'schedule', news: 'news', parents: 'parents', join: 'join', training: 'training',
-    'position-training': 'training', winter: 'winter', about: 'about', 'about-bays': 'about', coaches: 'about', standards: 'about'
+    'position-training': 'training', videos: 'training', winter: 'winter', about: 'about', 'about-bays': 'about', coaches: 'about', standards: 'about'
   };
 
   function showView() {
@@ -19,7 +19,7 @@ export function mountNavigation() {
         link.removeAttribute('aria-current');
       }
     });
-    if (['teams', 'position-training', 'about-bays', 'coaches', 'standards', 'social'].includes(route)) {
+    if (['teams', 'position-training', 'videos', 'about-bays', 'coaches', 'standards', 'social'].includes(route)) {
       document.getElementById(route).scrollIntoView();
     } else {
       window.scrollTo(0, 0);
