@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { mountGalaxy } from './mountGalaxy.js';
 import { news } from './news.js';
+import Tactics from './Tactics.jsx';
 
 function NewsList({ items }) {
   return (
@@ -27,7 +28,7 @@ export default function GalaxyFC() {
         <div className="shell nav">
           <a className="brand" href="#home"><span className="crest" aria-hidden="true"></span><span>Baltimore Bays<small>GALAXY SOCCER</small></span></a>
           <nav aria-label="Main navigation">
-            <a href="#teams">Teams</a><a href="#schedule">Schedule</a><a href="#news">News</a><a href="#parents">Parents</a><a href="#training">Training</a><a href="#about">About</a>
+            <a href="#teams">Teams</a><a href="#schedule">Schedule</a><a href="#news">News</a><a href="#parents">Parents</a><a href="#training">Training</a><a href="#tactics">Tactics</a><a href="#about">About</a>
           </nav>
           <a href="#join" className="button small join-link">Join</a>
         </div>
@@ -101,6 +102,7 @@ export default function GalaxyFC() {
           <section><h2>Who to ask</h2><p>Start with your team manager: <strong>Shannon Nicklas</strong> for Galaxy Blue, or <strong>Leeanna Loewe</strong> for Galaxy Grey. Talk to a coach privately about playing time or development.</p></section>
           <section><h2>On the sideline</h2><p>Cheer for the whole team and let the players make their own decisions. Give referees and opponents the same respect you’d want for our girls.</p><a className="text-link" href="#standards">Read our standards</a></section>
           <section><h2>Practice at home</h2><p>Short sessions she can do in a driveway, garage or yard.</p><a className="text-link" href="#training">At-home training</a></section>
+          <section><h2>How we play</h2><p>Positions, jobs and the words we use on the field, so you can go over them together.</p><a className="text-link" href="#tactics">Tactics and roles</a></section>
         </div></section>
       </div>
       <div className="shell subpage" id="join-view" hidden>
@@ -277,6 +279,7 @@ export default function GalaxyFC() {
         <div id="juggling-record"></div>
       </section>
       </div>
+      <div className="shell subpage" id="tactics-view" hidden><Tactics /></div>
       <div className="shell subpage" id="about-view" hidden>
       <section className="panel" id="coaches"><p className="eyebrow">BALTIMORE BAYS GALAXY</p><h1 id="about">About Galaxy</h1><h2>Coaching Staff</h2><div className="staff">
       <div><strong>Justin Nicklas</strong><p>Coach</p></div><div><strong>Nick Bottcher</strong><p>Coach</p></div><div><strong>Shannon Nicklas</strong><p>Galaxy Blue team manager</p></div>
