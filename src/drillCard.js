@@ -1,3 +1,4 @@
+import { players } from './players.js';
 import { skills } from './videos.js';
 
 export function element(tag, text, className) {
@@ -25,12 +26,12 @@ export function mountVideoCleanup() {
   };
 }
 
-export function videoPicker(skill) {
+export function videoPicker(videos) {
   const box = element('div', '', 'videos');
   const options = element('div', '', 'video-options');
   const player = element('div', '', 'video-player');
 
-  for (const [id, label, channel, start] of skills[skill].videos) {
+  for (const [id, label, channel, start, tip] of videos) {
     const option = element('button', '', 'video-option');
     const image = element('img');
     const text = element('span', '', 'video-text');
@@ -42,13 +43,14 @@ export function videoPicker(skill) {
     image.height = 180;
     image.src = 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
     text.append(element('strong', label), element('small', channel));
+    if (tip) text.append(element('span', tip, 'video-tip'));
     option.append(image, text);
     option.addEventListener('click', () => {
       const wasPlaying = option.getAttribute('aria-pressed') === 'true';
       stopVideo();
       if (wasPlaying) return;
       const frame = element('iframe');
-      frame.title = label + ' by ' + channel;
+      frame.title = tip ? label + ' video' : label + ' by ' + channel;
       frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -90,7 +92,7 @@ export function drillBody(drill) {
   note('Too easy?', drill.harder);
   body.append(steps, notes);
   if (drill.skill) {
-    body.append(element('p', 'Watch how: ' + skills[drill.skill].name, 'video-heading'), videoPicker(drill.skill));
+    body.append(element('p', 'Watch how: ' + skills[drill.skill].name, 'video-heading'), videoPicker(skills[drill.skill].videos));
   }
   return body;
 }
@@ -100,8 +102,18 @@ export function mountVideoLibrary() {
     const details = element('details', '', 'skill-videos');
     const summary = element('summary', skill.name);
     summary.append(element('span', skill.videos.length + ' videos', 'skill-count'));
-    details.append(summary, videoPicker(key));
+    details.append(summary, videoPicker(skill.videos));
     return details;
   }));
-  document.getElementById('challenge-videos').replaceChildren(videoPicker('scanning'));
+  document.getElementById('challenge-videos').replaceChildren(videoPicker(skills.scanning.videos));
+}
+
+export function mountPlayers() {
+  document.getElementById('player-videos').replaceChildren(...players.map(({ position, note, videos }) => {
+    const section = element('section', '', 'player-group');
+    section.append(element('h2', position));
+    if (note) section.append(element('p', note));
+    section.append(videoPicker(videos));
+    return section;
+  }));
 }

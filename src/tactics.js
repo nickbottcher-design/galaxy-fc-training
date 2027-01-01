@@ -1,5 +1,6 @@
 import { element, videoPicker } from './drillCard.js';
 import { moreWords, moves, questions, roles, shapes, situations, teamWords, thirds } from './tacticsPlan.js';
+import { skills } from './videos.js';
 
 const fill = (id, ...nodes) => document.getElementById(id).replaceChildren(...nodes);
 
@@ -190,5 +191,5 @@ export function mountTactics() {
     details.append(element('summary', question), element('p', answer, 'session'));
     return details;
   }));
-  fill('tactics-videos', videoPicker('tactics'));
+  fill('tactics-videos', videoPicker(skills.tactics.videos));
 }
