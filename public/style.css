@@ -360,3 +360,10 @@ progress { width: 100%; height: 12px; accent-color: var(--blue); margin-bottom: 
 @media (prefers-reduced-motion: reduce) {
   .board-player, .board-ball, .board-opponent { transition: none; }
 }
+
+/* Watch the Pros */
+.player-group { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.player-group h2 { font-size: 1.6rem; letter-spacing: -.025em; }
+.player-group .video-options, .player-group .video-player { max-width: none; }
+.player-group .video-text strong { font-size: 1.05rem; }
+.video-tip { display: block; margin-top: .4rem; font-size: .92rem; }

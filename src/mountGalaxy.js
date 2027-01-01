@@ -1,4 +1,4 @@
-import { mountVideoCleanup, mountVideoLibrary } from './drillCard.js';
+import { mountPlayers, mountVideoCleanup, mountVideoLibrary } from './drillCard.js';
 import { mountPrograms } from './programs.js';
 import { mountTactics } from './tactics.js';
 import { mountTraining } from './training.js';
@@ -12,6 +12,7 @@ export function mountGalaxy() {
   mountPrograms();
   mountTactics();
   mountVideoLibrary();
+  mountPlayers();
   const stopVideos = mountVideoCleanup();
   const stopSchedule = mountSchedule();
   const stopNavigation = mountNavigation();

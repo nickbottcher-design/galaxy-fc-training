@@ -126,6 +126,7 @@ export default function GalaxyFC() {
         <a href="#two-day"><strong>2-Day Workout with the Ball</strong><span>Speed, strength and ball work. About 40 minutes, twice a week.</span></a>
         <a href="#goalkeeper"><strong>Goalkeeper Program</strong><span>Hands, feet, throws and decisions. 15–20 minutes at home, two days a week.</span></a>
         <a href="#position-training"><strong>30-Day Position Program</strong><span>Short daily drills for center mids, strikers, wingers, defenders and goalkeepers.</span></a>
+        <a href="#watch"><strong>Watch the Pros</strong><span>Elite players and legends for every position, and what to look for.</span></a>
         <a href="#videos"><strong>Skill Videos</strong><span>Every video, sorted by skill.</span></a>
       </div>
       <h2 className="block-title">Study the game</h2>
@@ -350,6 +351,16 @@ export default function GalaxyFC() {
         <h3 className="block-title">Juggling record</h3>
         <p>Enter her best score each week. Scores save in this browser.</p>
         <div id="juggling-record"></div>
+      </section>
+      </div>
+      <div className="shell subpage" id="watch-view" hidden>
+      <section className="panel" id="watch">
+        <p className="eyebrow">AT-HOME TRAINING</p>
+        <h1>Watch the Pros</h1>
+        <p>Pick one player. Watch for 5 to 10 minutes, then find one thing to try at practice.</p>
+        <p><strong>Parents:</strong> please watch with her. The videos play from YouTube. If one won’t play here, use the “Open on YouTube” link under it. Our girls shouldn’t practice headers they see in these videos.</p>
+        <a href="#training" className="button quiet">All training programs</a>
+        <div id="player-videos"></div>
       </section>
       </div>
       <div className="shell subpage" id="about-view" hidden>
