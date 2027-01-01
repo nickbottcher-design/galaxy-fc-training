@@ -120,7 +120,6 @@ progress { width: 100%; height: 12px; accent-color: var(--blue); margin-bottom: 
 .winter-timing dd { margin: 0; }
 .winter-week { border: 1px solid var(--line); border-radius: 6px; margin-top: .65rem; }
 .winter-week summary { cursor: pointer; font-weight: 800; color: var(--blue); padding: .85rem; }
-.winter-dates { display: block; margin-left: 1rem; font-size: .9rem; color: var(--muted); font-weight: 600; }
 .winter-tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
 .winter-sessions { display: grid; gap: .6rem; padding: 0 .85rem .85rem; }
 .winter-tips { margin: 1rem 0; }
@@ -217,7 +216,6 @@ progress { width: 100%; height: 12px; accent-color: var(--blue); margin-bottom: 
 /* Drill details and videos */
 .winter-week .winter-session > summary { color: var(--ink); }
 .session-drills { display: block; margin-left: 1rem; color: var(--muted); font-size: .9rem; font-weight: 500; }
-.this-week { display: inline-block; margin-left: .6rem; padding: .1rem .5rem; background: var(--blue); color: white; border-radius: 4px; font-size: .8rem; }
 .drill { margin: 0 .85rem; padding-block: 1.25rem; border-top: 1px solid #c3cfe1; }
 .drill h3 { margin-bottom: .35rem; font-size: 1.4rem; letter-spacing: -.025em; }
 .panel p.drill-time { margin-bottom: .35rem; color: var(--blue); font-size: .9rem; font-weight: 800; }
@@ -251,4 +249,46 @@ progress { width: 100%; height: 12px; accent-color: var(--blue); margin-bottom: 
   .video-option img { width: 38%; flex: none; }
   .drill-notes { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .drill-notes dd { margin-bottom: .6rem; }
+}
+
+/* Goalkeeper program and two-day workout */
+.program-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: 1.25rem; }
+.program-list a { padding: 1rem; background: var(--paper); border: 1px solid #a4b3cd; border-radius: 6px; }
+.program-list a:hover { border-color: var(--blue); }
+.program-list :is(strong, span) { display: block; }
+.program-list strong { color: var(--blue); font-size: 1.1rem; }
+.program-list span { margin-top: .25rem; color: var(--muted); }
+.exercises summary { display: flex; justify-content: space-between; gap: 1rem; }
+.exercises summary::-webkit-details-marker { display: none; }
+.exercise-name { font-weight: 700; }
+.exercise-name::before { content: "+"; display: inline-block; width: 1.2rem; color: var(--blue); }
+.exercises details[open] .exercise-name::before { content: "–"; }
+.exercise-reps { color: var(--muted); text-align: right; }
+.block-title { margin-top: 1.75rem; font-size: 1.25rem; letter-spacing: -.02em; }
+.panel p.after-list { margin-top: 1.1rem; }
+.safety { margin-top: 0; }
+.safety ul, .plain-list { margin: 0; padding-left: 1.15rem; }
+:is(.safety, .plain-list) li + li { margin-top: .4rem; }
+.focus-list { margin: 1rem 0 2rem; padding-left: 1.4rem; }
+.focus-list li { padding-block: .4rem; }
+.focus-list span { display: block; color: var(--muted); }
+.tracker { width: 100%; max-width: 560px; border-collapse: collapse; }
+.tracker :is(th, td) { border-bottom: 1px solid var(--line); text-align: center; }
+.tracker label { display: grid; place-items: center; min-height: 44px; cursor: pointer; }
+.tracker input { width: 1.3rem; height: 1.3rem; accent-color: var(--blue); }
+.juggling { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .6rem; }
+.juggling label { font-size: .9rem; font-weight: 700; }
+.juggling input { display: block; width: 100%; min-height: 44px; margin-top: .25rem; padding: .4rem; border: 1px solid #a4b3cd; border-radius: 5px; font: inherit; font-size: 1rem; }
+@media (max-width: 760px) {
+  .program-list { grid-template-columns: minmax(0, 1fr); }
+  .juggling { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* 30-day program */
+.positions { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 1.25rem; }
+.how-to { max-width: 68ch; margin-bottom: 1rem; }
+.day-plan { padding-bottom: 1rem; border-bottom: 1px solid #c3cfe1; }
+@media (max-width: 900px) {
+  .positions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .position:last-child { grid-column: 1 / -1; }
 }

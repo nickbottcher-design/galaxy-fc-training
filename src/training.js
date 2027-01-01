@@ -37,7 +37,8 @@ export function mountTraining() {
     button.append(title, focus);
     button.addEventListener('click', () => {
       position = index;
-      weekIndex = 0;
+      const done = checkedDays();
+      weekIndex = Math.max(0, weeks.findIndex(week => Array.from({ length: week.end - week.start + 1 }, (_, day) => week.start + day).some(day => !done.has(day))));
       byId('program').hidden = false;
       renderProgram();
     });
@@ -48,7 +49,7 @@ export function mountTraining() {
   const weekButtons = weeks.map((week, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = week.name;
+    button.textContent = 'Days ' + week.start + '–' + week.end + ': ' + week.name;
     button.addEventListener('click', () => {
       weekIndex = index;
       renderProgram();
@@ -56,6 +57,12 @@ export function mountTraining() {
     return button;
   });
   byId('weeks').replaceChildren(...weekButtons);
+
+  function programLink({ href, label }) {
+    const link = element('a', label, 'text-link');
+    link.href = href;
+    return link;
+  }
 
   function checkedDays() {
     return new Set(Array.isArray(completion[position]) ? completion[position] : []);
@@ -76,7 +83,7 @@ export function mountTraining() {
     return plan.drills[index];
   }
 
-  function dayDetails(day, plan, week) {
+  function dayDetails(day, plan, week, nextDay) {
     const drill = sessionFor(day, plan);
     const details = document.createElement('details');
     const summary = document.createElement('summary');
@@ -85,10 +92,11 @@ export function mountTraining() {
 
     function updateLabel() {
       const complete = checkedDays().has(day);
-      summary.textContent = 'Day ' + day + ' · ' + drill.name + (complete ? ' · Complete' : '');
+      summary.textContent = 'Day ' + day + ' · ' + drill.name + (complete ? ' · Complete' : day === nextDay ? ' · Up next' : '');
       button.textContent = complete ? 'Undo completion' : 'Mark as complete';
     }
 
+    details.dataset.day = day;
     section.className = 'session';
     button.type = 'button';
     button.className = 'complete';
@@ -102,12 +110,28 @@ export function mountTraining() {
       } catch {
         byId('progress-label').title = 'Progress is available for this visit only.';
       }
-      updateLabel();
-      updateProgress();
+      renderProgram();
+      const target = days.has(day) ? byId('days').querySelector('details[open]') : byId('days').querySelector('[data-day="' + day + '"]');
+      const heading = target?.querySelector('summary');
+      if (heading) {
+        target.open = true;
+        heading.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'nearest' });
+      } else {
+        byId('program-title').scrollIntoView({ block: 'nearest' });
+      }
     });
     updateLabel();
+    details.open = day === nextDay;
     if (plan.drills.includes(drill)) {
-      section.append(element('p', 'Warm up with light dribbling and easy changes of direction. ' + week.cue, 'drill-reps'));
+      const dayPlan = element('dl', '', 'drill-notes day-plan');
+      dayPlan.append(
+        element('dt', 'Warm up'), element('dd', plan.warmup || 'About 3 minutes of light dribbling and easy changes of direction.'),
+        element('dt', 'How much'), element('dd', drill.amount || week.amount),
+        element('dt', 'This week'), element('dd', week.cue),
+        element('dt', 'Finish'), element('dd', 'Get some water and ask what felt better today.')
+      );
+      section.append(dayPlan);
     }
     section.append(drillBody(drill), button);
     details.append(summary, section);
@@ -121,8 +145,12 @@ export function mountTraining() {
     updateProgress();
     positionButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === position)));
     weekButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === weekIndex)));
+    byId('program-note').replaceChildren(...[plan.note && element('p', plan.note), plan.link && programLink(plan.link)].filter(Boolean));
+    const done = checkedDays();
+    let nextDay = 1;
+    while (done.has(nextDay)) nextDay += 1;
     const days = Array.from({ length: week.end - week.start + 1 }, (_, index) =>
-      dayDetails(index + week.start, plan, week)
+      dayDetails(index + week.start, plan, week, nextDay)
     );
     byId('days').replaceChildren(...days);
   }

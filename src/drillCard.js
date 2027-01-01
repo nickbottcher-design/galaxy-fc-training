@@ -67,13 +67,14 @@ export function videoPicker(skill) {
   return box;
 }
 
-// drill: { name, skill, setup, steps, look, easier, harder, score }
+// drill: { name, skill, why, setup, steps, parent, say, look, easier, harder, score }
 export function drillBody(drill) {
   const body = element('div', '', 'drill-body');
   const notes = element('dl', '', 'drill-notes');
   const note = (label, text) => {
     if (text) notes.append(element('dt', label), element('dd', text));
   };
+  if (drill.why) body.append(element('p', drill.why));
   if (drill.setup) {
     const setup = element('p', '', 'drill-setup');
     setup.append(element('strong', 'Set up: '), drill.setup);
@@ -81,6 +82,8 @@ export function drillBody(drill) {
   }
   const steps = element('ol', '', 'drill-steps');
   steps.append(...drill.steps.map(step => element('li', step)));
+  note('Your job', drill.parent);
+  note('Say', drill.say && '“' + drill.say + '”');
   note('Look for', drill.look);
   note('Keep score', drill.score);
   note('Too hard?', drill.easier);

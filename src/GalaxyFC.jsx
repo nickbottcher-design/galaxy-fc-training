@@ -120,11 +120,27 @@ export default function GalaxyFC() {
       <section className="panel" id="training">
       <h1>At-Home Training</h1>
       <p>Every drill has a setup, steps, what to look for, and ways to make it easier or harder. Tap a video to see how it’s done.</p>
-      <div className="actions"><a className="button" href="#winter">8-Week Winter Program</a><a className="button quiet" href="#position-training">30-Day Position Program</a><a className="button quiet" href="#videos">Skill Videos</a></div>
+      <p><strong>Pick one program for home days.</strong> They aren’t meant to be stacked. Skip home workouts on practice and game days, and take at least one full day off each week.</p>
+      <div className="program-list">
+        <a href="#winter"><strong>8-Week Winter Program</strong><span>Ball skills for every player. 30 minutes, three days a week.</span></a>
+        <a href="#two-day"><strong>2-Day Workout with the Ball</strong><span>Speed, strength and ball work. About 40 minutes, twice a week.</span></a>
+        <a href="#goalkeeper"><strong>Goalkeeper Program</strong><span>Hands, feet, throws and decisions. 15–20 minutes at home, two days a week.</span></a>
+        <a href="#position-training"><strong>30-Day Position Program</strong><span>Short daily drills for center mids, strikers, wingers, defenders and goalkeepers.</span></a>
+        <a href="#videos"><strong>Skill Videos</strong><span>Every video, sorted by skill.</span></a>
+      </div>
       </section>
-      <section className="panel training" id="position-training"><p className="eyebrow">AT-HOME TRAINING</p><h1>30-Day Training Program</h1><p>Pick a position, open a session and check off each day as you go. Progress saves in this browser.</p>
+      <section className="panel training" id="position-training"><p className="eyebrow">AT-HOME TRAINING</p><h1>30-Day Training Program</h1><p>One short session a day that a parent can run. You don’t need to know soccer: each day tells you what to set up, what to do and what to say.</p>
+      <ol className="plain-list how-to">
+        <li><strong>Pick her position.</strong> Not sure? Ask her coach, or let her choose.</li>
+        <li><strong>Open the day marked “Up next.”</strong> Read it through and watch a video together.</li>
+        <li><strong>Warm up, do the drill, finish.</strong> Plan on 15–20 minutes. Stop sooner if she’s tired or anything hurts.</li>
+        <li><strong>Mark it complete.</strong> Progress saves in this browser.</li>
+      </ol>
+      <p><strong>What you need:</strong> a ball, four cones or shoes, and a safe open space. A wall can pass the ball back for most drills if you’re short a partner. Goalkeepers also need gloves.</p>
+      <p><strong>Missed a day?</strong> Just pick up where you left off. Team practices and games count as training, so skip the home session on those days.</p>
       <div id="positions" className="positions" aria-label="Choose a position"></div>
       <div id="program" hidden><div className="progress-line"><h3 id="program-title"></h3><span id="progress-label"></span></div><progress id="progress" aria-label="Training days completed" max="30" value="0"></progress>
+      <div id="program-note"></div>
       <div id="weeks" className="switch" aria-label="Choose a training week"></div>
       <div id="days" className="days"></div></div></section>
       <section className="panel challenge"><p className="eyebrow">WEEKLY CHALLENGE</p><h2>Scan before you receive</h2><p>Look over your shoulder before the ball gets to you. Spot the space, then take your first touch toward it.</p><div id="challenge-videos"></div></section>
@@ -132,7 +148,7 @@ export default function GalaxyFC() {
       </div>
       <div className="shell subpage" id="winter-view" hidden>
       <section className="panel winter-intro" id="winter">
-        <p className="eyebrow">U9 GIRLS · NOV. 30, 2026–JAN. 24, 2027</p>
+        <p className="eyebrow">U9 GIRLS · START ANY WEEK</p>
         <h1>At-Home Winter Soccer Program</h1>
         <p><strong>8 weeks · 3 days a week · 30 minutes per session</strong></p>
         <p>If the girls are still practicing with the Bays on Monday and Wednesday, use <strong>Tuesday, Thursday, and Saturday</strong> for home training. Tuesday is mostly ball work at an easy pace. If Saturday is a game day, move the session to Sunday if she’s fresh.</p>
@@ -165,6 +181,100 @@ export default function GalaxyFC() {
         </div>
         <p>For solo sessions, use the wall as the passer and a cone as the defender. On decision drills, approach from different angles and pick the gate with the cleanest exit. When a parent joins, walking pressure is enough to make her look up and choose.</p>
         <p>Give <strong>one correction at a time</strong>, then let her try it a few times. If she’s struggling, roll the pass slower, widen the gate, or give her more room. The goal is for her to recognize the same situation in a game and know what to try.</p>
+      </section>
+      </div>
+      <div className="shell subpage" id="goalkeeper-view" hidden>
+      <section className="panel" id="goalkeeper">
+        <p className="eyebrow">U9–U10 · HOME AND TEAM PRACTICE</p>
+        <h1>Goalkeeper Program</h1>
+        <p><strong>8 weeks · core routine plus one skill block</strong></p>
+        <p>Build the habits that become second nature in games: ready position, clean hands, quick feet, good decisions and accurate distribution.</p>
+        <p><strong>Equipment.</strong> A soccer ball, gloves, four cones, a wall or parent, level grass and clear space. A smaller soft ball helps with the coordination drills.</p>
+        <div className="actions"><a className="button" href="/galaxy-goalkeeper-program.pdf" target="_blank" rel="noopener">Print the program (PDF)</a><a href="#training" className="button quiet">All training programs</a></div>
+      </section>
+      <section className="panel" aria-labelledby="gk-week-title">
+        <h2 id="gk-week-title">The Week</h2>
+        <dl className="winter-timing">
+          <dt>Monday</dt><dd>Team practice: core, handling and positioning. 25–30 min.</dd>
+          <dt>Tuesday</dt><dd>Home: core and Block A, hands and movement. 15–20 min.</dd>
+          <dt>Wednesday</dt><dd>Team practice: core and game situations. 25–30 min.</dd>
+          <dt>Thursday</dt><dd>Home: core and Block B, passing and distribution. 15–20 min.</dd>
+          <dt>Friday</dt><dd>Rest or normal free play.</dd>
+          <dt>Saturday</dt><dd>Game. If there’s no game, an optional short core routine, 10–15 min.</dd>
+          <dt>Sunday</dt><dd>Rest or normal free play.</dd>
+        </dl>
+        <p className="after-list">A game or full team session counts as a training day, so no extra workout is needed. Adjust around basketball, indoor soccer and tournaments. Keep at least two days free from structured sports when possible, and never make up missed work.</p>
+      </section>
+      <section className="panel" aria-labelledby="gk-safety-title">
+        <div className="notice safety"><h2 id="gk-safety-title">Before she starts</h2>
+        <ul>
+          <li><strong>No diving at home until a coach has taught the technique.</strong> Never dive on hard surfaces.</li>
+          <li>Use soft service and clear space. No hard shots at close range.</li>
+          <li>Stop for pain, dizziness, or fatigue that changes her form. Stop throwing if her shoulder or elbow hurts.</li>
+          <li>Skip anything painful or not yet taught.</li>
+        </ul></div>
+        <h2>Core Routine</h2>
+        <p>10–15 minutes. Do this on every goalkeeper training day. Good technique matters more than speed or a perfect score.</p>
+        <div id="gk-core"></div>
+        <p className="after-list">Finish with one positive thought: “What did I improve today?”</p>
+      </section>
+      <section className="panel" aria-labelledby="gk-blocks-title">
+        <h2 id="gk-blocks-title">Home Skill Blocks</h2>
+        <p>Choose one block, not both. Do fewer reps, or skip the block, if practice, games or other sports have been tiring.</p>
+        <h3 className="block-title">Block A: hands, balance and recovery</h3><div id="gk-block-a"></div>
+        <h3 className="block-title">Block B: feet and distribution</h3><div id="gk-block-b"></div>
+      </section>
+      <section className="panel" aria-labelledby="gk-focus-title">
+        <h2 id="gk-focus-title">Eight-Week Focus</h2>
+        <ol id="gk-focus" className="focus-list"></ol>
+        <h2>Workout Tracker</h2>
+        <p>Check off training days, including games. Friday and Sunday are rest days. Progress saves in this browser. The Week 1 and Week 8 skill checks are in the printable program.</p>
+        <div id="gk-tracker"></div>
+      </section>
+      <section className="panel" aria-labelledby="gk-practice-title">
+        <h2 id="gk-practice-title">At Team Practice</h2>
+        <p>For coaches. Monday is fundamentals and positioning, and Wednesday is game decisions. After the core routine, pick two or three drills.</p>
+        <p><strong>With three goalkeepers:</strong> one works, one serves, and one retrieves from a safe position. Rotate keeper, collector, server every 5–8 good reps, or about 90 seconds. The coach controls harder serves.</p>
+        <div id="gk-practice"></div>
+        <h3 className="block-title">Talk to your team</h3>
+        <dl className="winter-timing calls">
+          <dt>Keeper!</dt><dd>My ball</dd><dt>Away!</dt><dd>Clear it</dd><dt>Step!</dt><dd>Move up</dd><dt>Drop!</dt><dd>Move back</dd><dt>Left! Right!</dt><dd>Which way to go</dd><dt>Time!</dt><dd>You have space</dd><dt>Pressure!</dt><dd>Someone’s closing</dd>
+        </dl>
+        <p className="after-list"><strong>Ask after each game-like drill:</strong> Where is the ball? Where is the goal? Which teammate is open? Should I catch, hold, come out, pass or reset?</p>
+        <p><strong>After a mistake:</strong> breathe, get set, and focus on the next play.</p>
+      </section>
+      </div>
+      <div className="shell subpage" id="two-day-view" hidden>
+      <section className="panel" id="two-day">
+        <p className="eyebrow">AT-HOME TRAINING</p>
+        <h1>2-Day Workout with the Ball</h1>
+        <p><strong>2 days a week · about 40 minutes each</strong></p>
+        <p>Do Part 1, take a water break, then do Part 2. Leave at least one rest day between Day 1 and Day 2.</p>
+        <p><strong>Equipment.</strong> A ball, a wall and five cones or shoes. No wall? Pass with a parent.</p>
+        <div className="actions"><a className="button" href="/galaxy-2-day-workout.pdf" target="_blank" rel="noopener">Print the workout (PDF)</a><a href="#training" className="button quiet">All training programs</a></div>
+      </section>
+      <section className="panel" aria-labelledby="good-to-know-title">
+        <h2 id="good-to-know-title">Good to Know</h2>
+        <ul className="plain-list">
+          <li>Stop for pain or dizziness. If she has an injury or health condition, ask her doctor first.</li>
+          <li>Skip home workouts on practice and game days. Take at least one full day off each week.</li>
+          <li>On sprints, go fast, then rest. Take extra breaks any time.</li>
+          <li>Short on time? Do just one part. Cool down either way.</li>
+          <li>Getting easy after Week 4? Add 2 reps to each strength exercise.</li>
+        </ul>
+      </section>
+      <section className="panel" aria-labelledby="day-1-title">
+        <h2 id="day-1-title">Day 1: Speed, Fast Feet and Dribbling</h2>
+        <h3 className="block-title">Part 1: speed and fast feet · about 25 min</h3><div id="two-day-1-part-1"></div>
+        <h3 className="block-title">Part 2: ball work, weaker foot first · about 15 min</h3><div id="two-day-1-part-2"></div>
+      </section>
+      <section className="panel" aria-labelledby="day-2-title">
+        <h2 id="day-2-title">Day 2: Agility, Strength and First Touch</h2>
+        <h3 className="block-title">Part 1: agility, reactions and strength · about 25 min</h3><div id="two-day-2-part-1"></div>
+        <h3 className="block-title">Part 2: ball work, weaker foot first · about 15 min</h3><div id="two-day-2-part-2"></div>
+        <h3 className="block-title">Juggling record</h3>
+        <p>Enter her best score each week. Scores save in this browser.</p>
+        <div id="juggling-record"></div>
       </section>
       </div>
       <div className="shell subpage" id="about-view" hidden>

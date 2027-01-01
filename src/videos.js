@@ -70,5 +70,52 @@ export const skills = {
   buildOut: { name: 'Building Out', videos: [
     ['zZaX0Y4UpSc', '7v7 goal kicks', 'Coach KW'],
     ['VvoFcJIIWig', '7v7 warmups and patterns', 'Coach KW']
+  ] },
+  juggling: { name: 'Juggling', videos: [
+    ['FNQzD6m7vfg', 'Learn to juggle, step by step', 'SOCCSTER'],
+    ['O0iU9nEEl6I', 'Juggling tips for beginners', 'FC Cincinnati']
+  ] },
+  speed: { name: 'Speed and Fast Feet', videos: [
+    ['LCIkN68Ps90', 'Kids speed and agility workout', 'GVO Kids'],
+    ['k5n6p-MRwF0', 'Fast feet and quick hops', 'Kidz In Shape'],
+    ['8P5xSLqJvqQ', 'At-home agility for soccer', 'Progressive Soccer']
+  ] },
+  strength: { name: 'Strength', videos: [
+    ['dGRNPDo3TXI', '5 bodyweight basics', 'FormFrame'],
+    ['-9sKiA4OlIs', 'Bird dog for young athletes', 'Evolve Physical Therapy'],
+    ['Ve19kXFwaPU', 'Bridges, bird dog and plank', 'Rhi Bowden']
+  ] },
+  gkCatching: { name: 'Goalkeeper: Catching', videos: [
+    ['PY1oJFuM5qU', 'Set position, W catch and scoop', 'Ground Glory Goalkeeping'],
+    ['0uxfHmwOLVs', 'Two ways to catch', 'Keepher Soccer'],
+    ['9PhsDk7wdhY', 'The W catch for beginners', 'Excellence Goalkeeping']
+  ] },
+  gkHome: { name: 'Goalkeeper: Hands at Home', videos: [
+    ['sn0KE6pmu4c', 'At-home training for beginners', 'Keeperstop'],
+    ['NE3uh9WZuy4', '3 handling drills for home', 'Robert Heath Goalkeeping'],
+    ['BHsPdQ7EnZM', '7 fun drills, taught by a kid', 'Eddie10']
+  ] },
+  gkFootwork: { name: 'Goalkeeper: Footwork', videos: [
+    ['rOD9lmco0V4', 'Footwork session for kids', 'Ben Foster'],
+    ['I-QKr9SuWaE', 'Figure-8 footwork', 'SAVIOUR Goalkeeping'],
+    ['kdyg5mVHmnc', '5 footwork drills', 'Ground Glory Goalkeeping']
+  ] },
+  gkDiving: { name: 'Goalkeeper: Low Saves (with a coach)', videos: [
+    ['8JWoafaXtN0', 'Diving progression for youth', 'Keeperstop'],
+    ['exgetruW8t8', 'The collapse dive', 'Vogel Soccer Mastery']
+  ] },
+  gkAngles: { name: 'Goalkeeper: Angles and 1v1s', videos: [
+    ['iXTQ1s6xUqA', 'Angled shots for kids', 'Ben Foster'],
+    ['NULietFRmsY', 'Positioning and angles', 'Balmain DFC'],
+    ['yDOB54dmraU', 'The 1v1', 'ARS Goalkeeping']
+  ] },
+  gkKicks: { name: 'Goalkeeper: Goal Kicks', videos: [
+    ['Iko6Llv_KaA', 'Goal kick fundamentals', 'Keeperstop'],
+    ['jlDwmox3Fis', 'How to take a goal kick', 'Conor O’Keefe']
+  ] },
+  gkThrowing: { name: 'Goalkeeper: Throws', videos: [
+    ['fqGqBH3sIR8', 'Throws and rolls for beginners', 'SIKANA English'],
+    ['Q1h_3er_ovQ', 'Underhand roll and overhead throw', 'Dave de Hart'],
+    ['SJ7IsYgCxdo', 'The overarm throw', 'Just4Keepers']
   ] }
 };
